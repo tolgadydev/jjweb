@@ -19,7 +19,6 @@ h1{font:700 clamp(26px,4vw,40px)/1.05 "Pixelify Sans",monospace;margin:0 0 12px}
 #soru{font:700 clamp(16px,2.4vw,24px) "Pixelify Sans",monospace;margin:0 0 10px;text-shadow:0 2px 0 #000}
 #secenekler{display:flex;flex-wrap:wrap;gap:10px}
 #secenekler button{flex:1 1 220px;min-height:52px;font:700 17px "Pixelify Sans",monospace;background:var(--panel);color:var(--ink);border:3px solid var(--acc);border-radius:6px;cursor:pointer}
-#secenekler button.secildi{background:var(--acc);color:#06210a}
 #sayac{height:6px;background:var(--acc);margin-top:10px;transition:width .2s linear}
 #son{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px;background:#000d}
 #son.acik{display:grid}
@@ -37,8 +36,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <main>
 <h1>KIZAK-1: Noel'e Dönüş</h1>
 <div class="ekran" id="ekran">
-  <video id="va" playsinline preload="auto"></video>
-  <video id="vb" playsinline preload="auto" class="gizli"></video>
   <canvas id="yer" width="1280" height="720" class="gizli"></canvas>
   <p id="yukleniyor" role="status" hidden>Yükleniyor…</p>
   <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
@@ -54,32 +51,45 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 {
 const H=window.HIKAYE,$=id=>document.getElementById(id);
-const V=[$('va'),$('vb')],yer=$('yer'),g=yer.getContext('2d');
-let aktif=0,yol=[],atla=()=>{};
+const yer=$('yer'),g=yer.getContext('2d');
+let aktif=null,yol=[],atla=()=>{};   // aktif: ekranda görünen <video>
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 $('debug').hidden=!new URLSearchParams(location.search).has('debug');   // index.html?debug
 
+// Hazır video havuzu: olası her sonraki video kendi gizli <video> öğesinde oynatılmaya hazır bekler.
+// Seçimde yeniden yükleme yapılmaz, hazır öğe başlatılıp görünür yapılır.
+const havuz=new Map();   // src -> {el, hazir: Promise<boolean>}
+function hazirla(src){
+  if(havuz.has(src))return;
+  const el=document.createElement('video');el.playsInline=true;el.preload='auto';el.className='gizli';
+  const hazir=new Promise(res=>{el.oncanplay=()=>res(true);el.onerror=()=>res(false);});
+  el.src=src;yer.before(el);havuz.set(src,{el,hazir});}
+
+// Yalnız verilen videoları (ve ekrandakini) tutar; gerisini bırakır ki ağı ve belleği harcamasın.
+function tut(srcler){
+  for(const [src,{el}] of havuz)if(el!==aktif&&!srcler.includes(src)){
+    havuz.delete(src);el.oncanplay=el.onerror=null;el.removeAttribute('src');el.load();el.remove();}
+  srcler.forEach(hazirla);}
+
+// Bu düğümden sonra oynayabilecek videolar (arada seçim varsa tüm seçenekleri).
+function sonrakiler(d){
+  const idler=d.tur==='klip'?[d.sonraki]:d.secenekler.map(s=>s.hedef);
+  return idler.flatMap(id=>{const n=H.dugumler[id];
+    return n.tur==='secim'?[n.bekleme,...sonrakiler(n)]:[n.video];}).filter(Boolean);}
+
 // true: oynatılabilir. Dosya yoksa hemen, ağ 20 sn yanıt vermezse o zaman false.
-function yukle(el,src){return new Promise(res=>{
-  if(!src)return res(false);
-  const uyari=setTimeout(()=>$('yukleniyor').hidden=false,500),sinir=setTimeout(()=>son(false),20000);
-  const son=v=>{clearTimeout(uyari);clearTimeout(sinir);$('yukleniyor').hidden=true;el.oncanplay=el.onerror=null;res(v);};
-  el.oncanplay=()=>son(true);el.onerror=()=>son(false);el.src=src;el.load();});}
+async function hazirMi(src){
+  const uyari=setTimeout(()=>$('yukleniyor').hidden=false,500);
+  const ok=await Promise.race([havuz.get(src).hazir,bekle(20000).then(()=>false)]);
+  clearTimeout(uyari);$('yukleniyor').hidden=true;return ok;}
 
 // Gizli videoyu başlatır ve görünür yapar; önceki video o ana kadar son karesinde kalır.
 async function goster(el,dongu){
   el.loop=dongu;
   try{await el.play();}catch{return false;}
-  el.classList.remove('gizli');V[aktif].classList.add('gizli');V[aktif].pause();yer.classList.add('gizli');
-  aktif=V.indexOf(el);return true;}
-
-// Sıradaki olası videoları önbelleğe aldırır.
-let onbellek=[];
-function onYukle(d){
-  let idler=d.tur==='klip'?[d.sonraki]:d.secenekler.map(s=>s.hedef);
-  idler=idler.flatMap(id=>H.dugumler[id].tur==='secim'?H.dugumler[id].secenekler.map(s=>s.hedef):[id]);
-  onbellek=idler.map(id=>H.dugumler[id].video).filter(Boolean).map(src=>{
-    const v=document.createElement('video');v.preload='auto';v.src=src;return v;});}
+  el.classList.remove('gizli');yer.classList.add('gizli');
+  if(aktif){aktif.classList.add('gizli');aktif.pause();}
+  aktif=el;return true;}
 
 function yerTutucu(d,k){
   g.fillStyle='#0b0d1f';g.fillRect(0,0,1280,720);g.fillStyle='#161a3a';g.fillRect(80,120,1120,360);
@@ -89,11 +99,13 @@ function yerTutucu(d,k){
   g.fillStyle='#2c3266';g.fillRect(120,410,1040,16);g.fillStyle='#7dff5a';g.fillRect(120,410,1040*k,16);}
 
 async function klip(d){
-  const el=V[1-aktif];
-  if(await yukle(el,d.video)&&await goster(el,false)){
+  tut([d.video]);const {el}=havuz.get(d.video);
+  if(await hazirMi(d.video)&&await goster(el,false)){
+    tut(sonrakiler(d));
     await new Promise(res=>{el.onended=el.onerror=atla=res;});
     el.onended=el.onerror=null;el.pause();
   }else{
+    tut(sonrakiler(d));
     let bitti=false;atla=()=>bitti=true;yer.classList.remove('gizli');
     const t0=performance.now(),sure=d.sure*1000;
     while(!bitti&&performance.now()-t0<sure){yerTutucu(d,(performance.now()-t0)/sure);await bekle(33);}
@@ -104,24 +116,27 @@ async function klip(d){
 // Önceki videonun son karesi ekranda kalır; düğümde bekleme videosu varsa onun yerine o döner.
 async function secim(d){
   let bitti=false;
-  if(d.bekleme){const el=V[1-aktif];yukle(el,d.bekleme).then(ok=>{if(ok&&!bitti)goster(el,true);});}
+  tut([d.bekleme,...sonrakiler(d)].filter(Boolean));
+  if(d.bekleme){const {el,hazir}=havuz.get(d.bekleme);hazir.then(ok=>{if(ok&&!bitti)goster(el,true);});}
   $('soru').textContent=d.soru;$('secenekler').innerHTML='';$('sayac').style.width='100%';
   const secilen=await new Promise(res=>{
     const t0=performance.now();
     const sayac=setInterval(()=>{const k=1-(performance.now()-t0)/(d.sure*1000);
       $('sayac').style.width=Math.max(0,k*100)+'%';if(k<=0)sec(d.varsayilan);},100);
-    const sec=i=>{if(bitti)return;bitti=true;clearInterval(sayac);$('secenekler').children[i].classList.add('secildi');res(i);};
+    const sec=i=>{if(bitti)return;bitti=true;clearInterval(sayac);res(i);};
     d.secenekler.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.metin;b.onclick=()=>sec(i);$('secenekler').appendChild(b);});
     $('secim').classList.add('acik');});
-  await bekle(350);   // seçilen düğme görülsün
   $('secim').classList.remove('acik');
   return d.secenekler[secilen].hedef;}
+
+// Baştan oynamada ve sayfa açılışında ilk video da hazır beklesin.
+const ilkVideolar=[H.dugumler[H.baslangic].video].filter(Boolean);
+tut(ilkVideolar);
 
 async function oynat(id){
   while(true){
     const d={id,...H.dugumler[id]};yol.push(id);$('yol').textContent=yol.join(' → ');
-    if(d.tur==='son'){$('sonBaslik').textContent='SON: '+d.baslik;$('sonMetin').textContent=d.metin;$('son').classList.add('acik');$('tekrar').focus();return;}
-    onYukle(d);
+    if(d.tur==='son'){tut(ilkVideolar);$('sonBaslik').textContent='SON: '+d.baslik;$('sonMetin').textContent=d.metin;$('son').classList.add('acik');$('tekrar').focus();return;}
     if(d.tur==='klip'){await klip(d);id=d.sonraki;}
     else id=await secim(d);
   }}

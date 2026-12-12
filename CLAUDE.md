@@ -74,9 +74,10 @@ Video yolları `oyun/` klasörüne görelidir (`videolar/S10.mp4`).
 
 ### Oynatıcı
 
-- İki `<video>` dönüşümlü çalışır: sonraki klip gizli olanda yüklenir, hazır olunca yer değiştirirler.
+- Hazır video havuzu (`havuz`): olası her sonraki video kendi gizli `<video>` öğesinde yüklü bekler, seçimde
+  yeniden yüklenmeden başlatılıp görünür yapılır. `tut()` gereksizleri bırakır. Tıklama ile geçiş arasına bekleme ekleme.
 - Video yoksa ya da 20 sn içinde yüklenmezse `sure` kadar yer tutucu çizilir; graf videosuz denenebilir.
-- Seçimde önceki videonun son karesi ekranda kalır (`bekleme` varsa o döner); sıradaki videolar önden yüklenir.
+- Seçimde önceki videonun son karesi ekranda kalır (`bekleme` varsa o döner).
 
 ### Eski doküman
 

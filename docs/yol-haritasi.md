@@ -21,6 +21,8 @@ Süre daralırsa 5 ve 6 küçültülür; 2, 3, 4 ve 7 atlanmaz.
 |---|---|
 | Yer ve ad | `oyun/videolar/S10.mp4` (büyük S, küçük `.mp4`; yayında harf farkı dosyayı bulunamaz yapar) |
 | Biçim | MP4, H.264, 1280×720, 10 sn |
+| Hızlı açılış | «Fast start» (moov başta): `ffmpeg -i ham.mp4 -c copy -movflags +faststart S10.mp4` |
+| İlk an | Siyah kare ya da karartmayla açılmasın; yoksa geçiş gecikmiş gibi görünür |
 | Ses | Efekt ve replik var, **müzik yok** |
 | Son an | Duruş anı; seçim sırasında bu kare ekranda kalır |
 
