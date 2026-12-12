@@ -105,6 +105,25 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 #gizliSayac{font:600 13px ui-monospace,monospace;color:var(--mute);margin:0 0 16px}
 p#sonMetinEn{display:inline-block;background:rgba(0,0,0,.62);border-radius:8px;padding:5px 14px;
   font:500 15px/1.4 system-ui,sans-serif;color:#fff;margin:0 0 14px}
+.ikincilTus{min-height:44px;padding:0 22px;font:700 14px Orbitron,system-ui;background:var(--cam-satir);
+  color:var(--ink);border:1px solid var(--cam-cizgi);border-radius:10px;cursor:pointer}
+.ikincilTus:hover{border-color:var(--acc);color:var(--acc)}
+/* Akış haritası (oyun sonu): seçimler + sahneler, bir adıma dönüp devam etme */
+#akis{z-index:6}
+#akisListe{width:min(760px,92%);max-height:52vh;overflow:auto;text-align:left;display:flex;
+  flex-direction:column;gap:6px;margin:0 0 10px;padding:4px}
+#akisListe button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:8px;
+  background:rgba(255,255,255,.05);border:1px solid var(--cam-cizgi);color:var(--ink);
+  font:500 14px/1.4 system-ui;cursor:pointer;transition:border-color .15s,background .15s}
+#akisListe button:hover{border-color:var(--acc)}
+#akisListe button.secili{border-color:var(--acc);background:rgba(125,255,90,.12)}
+#akisListe button.secimSatir{border-left:3px solid var(--acc)}
+#akisListe button.sonSatir{border-left:3px solid var(--amber)}
+#akisListe .diger{color:var(--mute);font-size:12px;line-height:1.5;padding:0 12px}
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;
+  background:var(--cam);border:1px solid var(--acc);color:var(--acc);border-radius:999px;
+  padding:8px 20px;font:700 14px system-ui;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.goster{opacity:1}
 
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
@@ -146,8 +165,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <p id="sonSayac"></p>
     <p id="gizliSayac"></p>
     <button id="tekrar" class="buyukTus">Baştan oyna</button>
+    <button id="akisTus" class="ikincilTus">🗺 Akışı gör (A)</button>
+  </div></div>
+  <div id="akis" class="kaplama"><div>
+    <h2>AKIŞ</h2>
+    <p id="akisAlt">Bu oyundaki seçimlerin ve sahnelerin haritası — bir satıra dönüp oradan devam edebilirsin.</p>
+    <div id="akisListe"></div>
+    <p class="altNot" style="margin:10px 0 14px">↑/↓ gez · Enter: o adıma dön · Esc/A: kapat</p>
+    <button id="akisKapat" class="buyukTus">Kapat</button>
   </div></div>
 </div>
+<div id="toast"></div>
 <div class="alt"><button id="muzik" hidden>🎵 Müzik: kapalı</button></div>
 <div class="alt" id="debug" hidden>
   <button id="atla">Videoyu atla</button>
@@ -162,7 +190,7 @@ $('hBaslik').textContent=H.baslik||"MEOW-26: Noel'e Dönüş";
 $('baslaBaslik').textContent=H.baslik||'';
 $('baslaTanim').textContent=H.tanim||'';
 const yer=$('yer'),g=yer.getContext('2d');
-let aktif=null,yol=[],atla=()=>{};   // aktif: ekranda görünen <video>
+let aktif=null,yol=[],atla=()=>{},adimlar=[],sansGaranti=false;   // aktif: ekranda görünen <video>; adimlar: akış haritası kaydı
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 $('debug').hidden=!new URLSearchParams(location.search).has('debug');   // index.html?debug
 
@@ -219,7 +247,7 @@ function tut(srcler){
 // Bu düğümden sonra gelebilecek düğümler (arada seçim varsa tüm seçenekleri) ve videoları.
 function sonrakiDugumler(d){
   if(d.tur==='son')return [];
-  const idler=d.tur==='klip'?[d.sonraki]:d.secenekler.filter(s=>!s.kilit).map(s=>s.hedef);
+  const idler=d.tur==='klip'?[d.sonraki]:d.tur==='sans'?(d.sans||[]).map(s=>s.hedef):d.secenekler.filter(s=>!s.kilit).map(s=>s.hedef);
   return idler.flatMap(id=>{const n=H.dugumler[id];return n.tur==='secim'?[n,...sonrakiDugumler(n)]:[n];});}
 const sonrakiler=d=>sonrakiDugumler(d).map(n=>n.tur==='secim'?n.bekleme:n.video).filter(Boolean);
 
@@ -340,6 +368,7 @@ async function secim(d){
       if(bitti)return;bitti=true;clearInterval(sayac);
       dugmeler.forEach((b,j)=>b.classList.toggle('secildi',j===i));
       etkiUygula(d.secenekler[i].etki);
+      const son=adimlar[adimlar.length-1];if(son&&son.id===d.id)son.secilen=d.secenekler[i].metin;
       res(i);
     };
     dugmeler.forEach((b,i)=>{if(!b.disabled)b.onclick=()=>{if(H.secimSesi&&!bitti)efektCal(H.secimSesi);sec(i);};});
@@ -383,6 +412,7 @@ function gizliKaydet(){try{localStorage.setItem(GIZLI_ANAHTAR,'1');}catch{}}
 async function oynat(id){
   while(true){
     const d={id,...H.dugumler[id]};yol.push(id);$('yol').textContent=yol.join(' → ');
+    adimlar.push({id,tur:d.tur,ad:d.baslik||d.soru||'',secilen:null,snapshot:{...durum}});
     sesleriHazirla([d,...sonrakiDugumler(d)]);
     if(d.tur==='son'){
       if(d.gizli)gizliKaydet();
@@ -396,8 +426,10 @@ async function oynat(id){
       $('son').classList.add('acik');$('tekrar').focus();return;
     }
     if(d.tur==='sans'){
-      const r=Math.random()*100;let acc=0,secilen=d.sans[d.sans.length-1];
-      for(const s of d.sans){acc+=s.o;if(r<acc){secilen=s;break;}}
+      let secilen=d.sans[d.sans.length-1];
+      if(sansGaranti){const g=d.sans.find(s=>s.hedef==='S45B');if(g)secilen=g;sansGaranti=false;}
+      else{const r=Math.random()*100;let acc=0;for(const s of d.sans){acc+=s.o;if(r<acc){secilen=s;break;}}}
+      adimlar[adimlar.length-1].secilen=secilen.ad||secilen.hedef;
       return oynat(secilen.hedef);
     }
     if(d.tur==='klip'){await klip(d);id=d.sonraki;}
@@ -410,13 +442,13 @@ $('basla').onclick=()=>{
   $('kaplamaBasla').remove();
   const a=havuz.get('videolar/acilis.mp4');   // açılış videosu görevini bitirdi
   if(a){a.el.pause();a.el.classList.add('gizli');if(a.el===aktif)aktif=null;}
-  oynat(H.baslangic);
+  adimlar=[];oynat(H.baslangic);
 };
 $('tekrar').onclick=()=>{
   $('son').classList.remove('acik');
   Object.assign(durum,BASLANGIC);   // kaynaklar da başa döner
   muzikDegis(null);for(const a of sesler.values())if(!a.paused)seviyeyeGetir(a,0);   // sonun müziği ve efekti başa taşınmaz
-  yol=[];oynat(H.baslangic);};
+  adimlar=[];yol=[];oynat(H.baslangic);};
 
 // --- Klavye: fare yasak — her ekran klavyeyle kullanılır ---
 window.addEventListener('keydown',e=>{   // başlangıç ekranı: Enter ya da 1 = BAŞLA
@@ -427,6 +459,81 @@ window.addEventListener('keydown',e=>{   // son ekranı: 1/Enter = baştan oyna
     if(e.key==='Enter'){e.preventDefault();$('tekrar').click();}
     else if(e.key==='1'){$('tekrar').click();}
   }
+});
+
+// --- AKIŞ: oyun sonu haritası — seçimler, sahneler, bir adıma dönüp devam etme ---
+let akisSecili=0;const akisButonAdim=[];
+function akisAc(){
+  if(!$('son').classList.contains('acik'))return;
+  akisCiz();$('akis').classList.add('acik');akisSeciliCiz();
+}
+function akisKapat(){$('akis').classList.remove('acik');$('tekrar').focus();}
+function akisCiz(){
+  const liste=$('akisListe');liste.innerHTML='';akisButonAdim.length=0;
+  adimlar.forEach((a,i)=>{
+    if(a.tur==='secim'){
+      const b=document.createElement('button');b.className='secimSatir';
+      b.innerHTML=`<b>${a.id}</b> · ${a.secilen||'(seçilmedi)'}`;
+      b.onclick=()=>akiseDon(i);liste.append(b);akisButonAdim.push(i);
+      for(const s of (H.dugumler[a.id]?.secenekler||[])){
+        if(s.metin===a.secilen)continue;
+        const d2=document.createElement('div');d2.className='diger';
+        d2.textContent='↳ '+(s.kilit?s.metin+' ('+s.kilit+')':s.metin);
+        liste.append(d2);
+      }
+    }else{
+      const b=document.createElement('button');
+      b.className=a.tur==='son'?'sonSatir':'';
+      b.innerHTML=`<b>${a.id}</b> · ${a.ad}`;
+      b.onclick=()=>akiseDon(i);liste.append(b);akisButonAdim.push(i);
+    }
+  });
+  akisSecili=adimlar.length-1;akisSeciliCiz();
+}
+function akisSeciliCiz(){
+  const dugmeler=[...$('akisListe').querySelectorAll('button')];
+  dugmeler.forEach((b,j)=>b.classList.toggle('secili',akisButonAdim[j]===akisSecili));
+  const b=dugmeler.find((b,j)=>akisButonAdim[j]===akisSecili);
+  if(b)b.scrollIntoView({block:'nearest'});
+}
+function akiseDon(i){
+  const a=adimlar[i];if(!a)return;
+  Object.assign(durum,a.snapshot);           // kaynaklar o andaki değerlerine döner
+  yol=adimlar.slice(0,i+1).map(x=>x.id);$('yol').textContent=yol.join(' → ');
+  adimlar=adimlar.slice(0,i+1);
+  $('akis').classList.remove('acik');
+  $('kaplamaSon').classList.remove('acik');
+  $('secim').classList.remove('acik');
+  const el=$('video');try{el.pause();}catch{}
+  oynat(a.id);
+}
+window.addEventListener('keydown',e=>{   // akış ekranı: ↑/↓ gez, Enter o adıma dön, Esc/A kapat
+  if(!$('akis').classList.contains('acik'))return;
+  const dugmeler=[...$('akisListe').querySelectorAll('button')];
+  let pos=akisButonAdim.indexOf(akisSecili);if(pos<0)pos=0;
+  if(e.key==='ArrowDown'){pos=Math.min(pos+1,akisButonAdim.length-1);e.preventDefault();}
+  else if(e.key==='ArrowUp'){pos=Math.max(0,pos-1);e.preventDefault();}
+  else if(e.key==='Enter'){e.preventDefault();akiseDon(akisButonAdim[pos]);return;}
+  else if(e.key==='Escape'||e.key.toLowerCase()==='a'){akisKapat();return;}
+  else return;
+  akisSecili=akisButonAdim[pos];akisSeciliCiz();
+});
+window.addEventListener('keydown',e=>{   // A: oyun sonu ekranında akışı aç/kapat
+  if(!$('son').classList.contains('acik'))return;
+  if(e.key.toLowerCase()==='a')$('akis').classList.contains('acik')?akisKapat():akisAc();
+});
+
+// --- Sunum hilesi: I tuşuna 5 kez — SANS1'de gizli son (imposter) garantilenir ---
+let iSayisi=0,iZamanlayici=null;
+function toastGoster(m){
+  const t=$('toast');t.textContent=m;t.classList.add('goster');
+  clearTimeout(toastGoster.z);toastGoster.z=setTimeout(()=>t.classList.remove('goster'),2600);
+}
+window.addEventListener('keydown',e=>{
+  if(e.key.toLowerCase()!=='i')return;
+  iSayisi++;clearTimeout(iZamanlayici);
+  iZamanlayici=setTimeout(()=>iSayisi=0,4000);
+  if(iSayisi>=5){iSayisi=0;sansGaranti=true;toastGoster('🎬 Gizli son garantili — doğru seçimden sonra imposter');}
 });
 
 // --- Açılış müziği: yalnız açılış ekranında (opsiyonel oyun/muzik.mp3). Sahne müziği ayrıdır: muzikDegis ---
