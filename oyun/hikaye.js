@@ -15,10 +15,19 @@ window.HIKAYE = {
     S20: { tur: 'klip', baslik: 'İlk arıza', video: 'videolar/ilk_ariza.mp4', sure: 10, sonraki: 'C1' },
     C1: {
       tur: 'secim', soru: 'Önce hangi arızaya bakalım?', sure: 10, varsayilan: 0,
+      // Tasarım: başta 2 şık — Yönelim hep SON arıza (başarısızsa kara delik + Noel Baba, başarılıysa dünya).
       secenekler: [
         { metin: 'Motor Arızası', hedef: 'S30', etki: { zaman: -30 } },
-        { metin: 'Yaşam Ünitesi Arızası', kilit: 'Yakında' },
-        { metin: 'Yönelim Arızası', kilit: 'Yakında' },
+        { metin: 'Yaşam Ünitesi Arızası', hedef: 'S21', etki: { zaman: -30 } },
+      ],
+    },
+    S21: { tur: 'klip', baslik: 'Yaşam ünitesi: yüksek basınç', video: 'videolar/yasam-yuksek-basinc.mp4', sure: 10, sonraki: 'C4' },
+    C4: {
+      tur: 'secim', soru: 'Yaşam ünitesi dengelendi. Sıradaki arıza hangisi?', sure: 10, varsayilan: 0,
+      // GEÇİCİ: yaşam dalının kendi başarı/başarısızlık alt seçimleri gelince bu soru değişecek.
+      secenekler: [
+        { metin: 'Motor Arızası', hedef: 'S30', etki: { zaman: -30 } },
+        { metin: 'Yönelim Arızası', kilit: 'Yakında' },   // hep sonda; kara delik/Noel Baba + dünya dönüşü videoları yapılıyor
       ],
     },
     S30: { tur: 'klip', baslik: 'Motor arızası', video: 'videolar/motor_ariza.mp4', sure: 10, sonraki: 'C2' },

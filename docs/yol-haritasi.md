@@ -6,7 +6,7 @@ videonun yerinde oynatıcı yer tutucu kart gösterir.
 ## Adımlar
 
 - [x] **1. Oynanabilir iskelet:** taslak akış `oyun/hikaye.js`'te, seçimde son kare bekler, sıradaki videolar önden yüklenir.
-- [ ] **2. Akış:** motor arızası dalı hazır (2 seçim, 2 son). Yaşam ünitesi ve yönelim dalları kilitli; yarışma listesi en az 3 seçim ve 3 son istiyor.
+- [ ] **2. Akış:** motor arızası dalı hazır (2 seçim, 2 son). Yaşam dalının arıza sahnesi bağlandı (`yasam-yuksek-basinc.mp4`); kendi alt seçimleri bekleniyor. **Yönelim hep son arıza** — başarısızlıkta kara delik + Noel Baba, başarıda dünya dönüşü (videolar yapılıyor); yarışma listesi en az 3 seçim ve 3 son istiyor.
 - [x] **3. Yayın:** Cloudflare Workers — `https://jjweb.emreatlihan.workers.dev` (git push = otomatik deploy; yapılandırma `wrangler.toml`'da).
 - [ ] **4. Videoları bağla:** motor dalının 6 videosu bağlı. Gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
 - [x] **5. Arayüz:** başlangıç/son ekranı, Alt Şerit seçim şeridi, mobil görünüm, ulaşılan sonlar sayacı.

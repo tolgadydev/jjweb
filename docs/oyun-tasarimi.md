@@ -65,10 +65,12 @@ graf videolarsız oynatılabilir (`?debug` ile "Videoyu atla" ve yol görünür)
 ## Sonlar (üst sınır 5)
 
 `sonSayisi` sonların **üst sınırıdır (5)**; hepsi yazılmamış olabilir (boş kalabilir). Yarışma
-kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_MAVI`, `SON_KEDI`. Plan:
+kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_MAVI`, `SON_KEDI`.
+**Tasarım:** Yönelim hep son arıza; son adımın sonucu sonları belirler. Plan:
 
-3. **Kara deliğe doğru…** — kaynaklar tükendi.
-4. Yaşam ünitesi ve yönelim dallarının sonları (videoları bekleniyor).
+3. **Dünya'ya dönüş başarılı** — yönelim başarıyla düzeltilirse (video yapılıyor).
+4. **Kara delik — Noel Baba kurtarır** — yönelim başarısızsa; yalnız son adımda (video yapılıyor).
+5. **Rick and Marty** — taslak başarısızlık sonu (ekip netleştirir).
 
 ## Graf şeması
 
@@ -97,10 +99,11 @@ window.HIKAYE = {
 
 ```mermaid
 flowchart TD
-  S10[S10 Başlangıç] --> S20[S20 İlk arıza] --> C1{C1: Önce hangi arızaya bakalım?}
+  S10[S10 Başlangıç] --> S20[S20 İlk arıza] --> C1{C1: Önce hangi arızaya bakalım? — 2 şık}
   C1 -->|Motor Arızası| S30[S30 Motor arızası] --> C2{C2: Hangi kabloyu keselim?}
-  C1 -.->|Yaşam Ünitesi Arızası| Y1[kilitli: video bekleniyor]
-  C1 -.->|Yönelim Arızası| Y2[kilitli: video bekleniyor]
+  C1 -->|Yaşam Ünitesi Arızası| S21[S21 Yaşam: yüksek basınç] --> C4{C4: Sıradaki arıza? — geçici}
+  C4 -->|Motor Arızası| S30
+  C4 -.->|Yönelim Arızası| Y2[kilitli: hep son arıza — kara delik/Noel Baba ya da dünya dönüşü]
   C2 -->|Mavi| S31[S31 Mavi kablo] --> SM((SON_MAVI: Alarm susmadı))
   C2 -->|Kırmızı| S32[S32 Kırmızı kablo] --> S33[S33 Turbo Kedi] --> SK((SON_KEDI: Kozmo'nun Noeli))
 ```
