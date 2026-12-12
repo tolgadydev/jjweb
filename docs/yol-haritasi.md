@@ -9,7 +9,7 @@ videonun yerinde oynatıcı yer tutucu kart gösterir.
 - [ ] **2. Akış:** motor arızası dalı hazır (2 seçim, 2 son). Yaşam ünitesi ve yönelim dalları kilitli; yarışma listesi en az 3 seçim ve 3 son istiyor.
 - [x] **3. Yayın:** Cloudflare Workers — `https://jjweb.emreatlihan.workers.dev` (git push = otomatik deploy; yapılandırma `wrangler.toml`'da).
 - [ ] **4. Videoları bağla:** motor dalının 6 videosu bağlı. Gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
-- [x] **5. Arayüz:** başlangıç/son ekranı, Alt Şerit seçim şeridi, kaynak HUD'ı, mobil görünüm, ulaşılan sonlar sayacı.
+- [x] **5. Arayüz:** başlangıç/son ekranı, Alt Şerit seçim şeridi, mobil görünüm, ulaşılan sonlar sayacı.
 - [ ] **6. Müzik:** yalnız açılış ekranında çalar (hazır). `oyun/muzik.mp3` lisans kaynağı not edilecek.
 - [ ] **7. Son test:** tüm sonlar, telefon, yarışma salonunun ağı; jüri için 60 sn ekran kaydı.
 

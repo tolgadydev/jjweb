@@ -86,7 +86,7 @@ düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
 - Seçimde önceki videonun son karesi ekranda kalır (`bekleme` varsa o döner).
 - Seçim şeridi **Alt Şerit** stilidir (alttan yükselen koyu bant + yatay kartlar; karar:
   `docs/arayuz-onerileri.html`); 1–6 tuşları şık seçer.
-- Kaynak HUD'ı üstte pill'lerle durur; `etki`yle değişir, değişimde kısa vurgu animasyonu olur.
+- Kaynaklar ekranda gösterilmez; `etki` dahili durumu değiştirir, `kosul` kilitleri şık üstünde gerekçeyle görünür.
 - "Baştan oyna" kaynakları başa alır.
 - Müzik (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
   `acilis.mp4` sessiz oynar. Sahnelerde yalnız videonun kendi sesi duyulur.

@@ -21,8 +21,8 @@ yöneterek sistemleri onarır ve ekibi eve götürür — ya da götüremez.
 
 ## Kaynaklar (oyun içi durum)
 
-`oyun/hikaye.js` içinde `durum` ile başlar; seçimlerin `etki`sı ile değişir. Oynatıcıda üstte
-HUD pill'leriyle gösterilir.
+`oyun/hikaye.js` içinde `durum` ile başlar; seçimlerin `etki`sı ile değişir. Kaynaklar ekranda
+gösterilmez; `kosul`u karşılanmayan şık, gerekçesiyle kilitli görünür.
 
 | Alan | Anlam | Başlangıç |
 |---|---|---|
@@ -43,7 +43,7 @@ HUD pill'leriyle gösterilir.
    değil. Panel asla düz beyaz zemin değildir (stil kararı: `docs/arayuz-onerileri.html`).
 3. Oyuncu tıklar ya da **1–6** tuşlarına basar. Panelde geri sayım (`sure`) çalışır; süre dolunca
    `varsayilan` şık seçilir (varsayılan kilitliyse ilk açık şık).
-4. Seçimin `etki`sı duruma işlenir; HUD güncellenir.
+4. Seçimin `etki`sı duruma işlenir.
 5. Seçim beklerken olası **her sonraki video havuzda önden yüklenir**: her aday kendi gizli
    `<video>` öğesinde bekler, seçilince yeniden yüklenmeden başlar; `tut()` gereksizleri bırakır.
    (Double buffer; tıklama ile geçiş arasına bekleme eklenmez.)

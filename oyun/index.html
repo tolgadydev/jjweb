@@ -23,14 +23,6 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 .ekran canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .gizli{visibility:hidden}
 
-/* Üst bilgi: kaynak HUD'ı (solda), yükleme durumu (sağda) — videoyu kapatmayan cam pill'ler */
-#hud{position:absolute;top:10px;left:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:3}
-.pil{display:flex;gap:6px;align-items:center;background:var(--cam);border:1px solid var(--cam-cizgi);
-  -webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik);
-  border-radius:999px;padding:4px 12px;font:600 13px/1 ui-monospace,monospace;transition:transform .2s}
-.pil.etiket{color:var(--mute);font-family:system-ui}
-.pil.firla{animation:firla .6s}
-@keyframes firla{30%{transform:scale(1.14)}}
 #yukleniyor{position:absolute;top:12px;right:12px;margin:0;padding:6px 12px;background:var(--cam);
   border:1px solid var(--cam-cizgi);-webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik);
   border-radius:6px;z-index:3}
@@ -82,7 +74,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 @media (max-width:640px){
   main{padding:10px}
-  .pil{font-size:11px;padding:3px 9px}
   #secenekler button{min-width:170px;font-size:14px}
   .uyari{white-space:normal}
   #secim{padding:40px 12px 12px}
@@ -95,7 +86,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="ekran" id="ekran">
   <canvas id="yer" width="1280" height="720" class="gizli"></canvas>
   <p id="yukleniyor" role="status" hidden>Yükleniyor…</p>
-  <div id="hud"></div>
   <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
   <div id="kaplamaBasla" class="kaplama acik">
     <div id="baslaUst">
@@ -137,23 +127,9 @@ const KAYNAK={enerji:'⚡',oksijen:'O₂',zaman:'⏱',parca:'🔧'};
 const KAYNAK_AD={enerji:'enerji',oksijen:'oksijen',zaman:'zaman',parca:'yedek parça'};
 const durum={enerji:60,oksijen:100,zaman:360,parca:3,...(H.durum||{})};
 const BASLANGIC={...durum};   // "Baştan oyna" bununla sıfırlar
-const hudDeger={};
-for(const k of Object.keys(KAYNAK)){
-  const p=document.createElement('span');p.className='pil';
-  p.innerHTML=`${KAYNAK[k]} <span></span>`;
-  hudDeger[k]=p.lastChild;
-  $('hud').append(p);
-}
-const etiket=document.createElement('span');etiket.className='pil etiket';etiket.id='sahneEtiketi';
-$('hud').prepend(etiket);
-$('hud').classList.add('gizli');   // başlangıç ekranında kaynak HUD'ı görünmez; BAŞLA'da gelir
-const zamanYaz=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
-function hudGuncelle(){for(const k in hudDeger)hudDeger[k].textContent=k==='zaman'?zamanYaz(durum[k]):Math.round(durum[k]);}
-function hudFirla(k){const p=hudDeger[k].parentElement;p.classList.remove('firla');void p.offsetWidth;p.classList.add('firla');}
 function etkiUygula(e){if(!e)return;
   for(const[k,v]of Object.entries(e)){if(!(k in KAYNAK)||typeof v!=='number')continue;
-    const once=durum[k];durum[k]=Math.max(0,durum[k]+v);
-    if(durum[k]!==once){hudGuncelle();hudFirla(k);}}}
+    durum[k]=Math.max(0,durum[k]+v);}}
 function kosulOk(kosul){return Object.entries(kosul).every(([k,v])=>(durum[k]||0)>=v);}
 function kosulYaz(kosul){return 'Gerekli: '+Object.entries(kosul).map(([k,v])=>`${v} ${KAYNAK_AD[k]}`).join(' + ');}
 
@@ -201,7 +177,6 @@ function yerTutucu(d,k){
   g.fillStyle='#2c3266';g.fillRect(120,410,1040,16);g.fillStyle='#7dff5a';g.fillRect(120,410,1040*k,16);}
 
 async function klip(d){
-  $('sahneEtiketi').textContent=d.id+(d.baslik?' · '+d.baslik:'');
   tut([d.video]);const {el}=havuz.get(d.video);
   if(await hazirMi(d.video)&&await goster(el,false)){
     tut(sonrakiler(d));
@@ -296,7 +271,6 @@ async function oynat(id){
 $('atla').onclick=()=>atla();
 $('basla').onclick=()=>{
   muzigiBitir();
-  $('hud').classList.remove('gizli');
   $('kaplamaBasla').remove();
   const a=havuz.get('videolar/acilis.mp4');   // açılış videosu görevini bitirdi
   if(a){a.el.pause();a.el.classList.add('gizli');if(a.el===aktif)aktif=null;}
@@ -304,7 +278,7 @@ $('basla').onclick=()=>{
 };
 $('tekrar').onclick=()=>{
   $('son').classList.remove('acik');
-  Object.assign(durum,BASLANGIC);hudGuncelle();   // kaynaklar da başa döner
+  Object.assign(durum,BASLANGIC);   // kaynaklar da başa döner
   yol=[];oynat(H.baslangic);};
 
 // --- Müzik: yalnız açılış ekranında (opsiyonel oyun/muzik.mp3). Sahnelerde videoların kendi sesi duyulur ---
@@ -337,8 +311,6 @@ try{
     el.play().then(()=>{el.classList.remove('gizli');yer.classList.add('gizli');aktif=el;}).catch(()=>{});
   });
 }catch{}
-
-hudGuncelle();
 }
 </script>
 </body>
