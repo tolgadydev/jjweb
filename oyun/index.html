@@ -30,7 +30,7 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 #altyazi{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);max-width:78%;
   z-index:2;background:rgba(0,0,0,.62);border-radius:8px;padding:5px 14px;text-align:center;
   font:500 16px/1.4 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
-#altyazi[hidden]{display:none}
+#altyazi[hidden],#altyazi:empty{display:none}
 
 /* Seçim şeridi v2-noel (Alt Şerit): alttan yükselen koyu bant, "NOEL KARARI" rozeti,
    şeffaf altın çerçeveli şık kartları, kar yağışı ve sıralı giriş animasyonu. */
@@ -456,7 +456,7 @@ window.addEventListener('keydown',e=>{   // M: müziği aç/kapat (yalnız açı
   if(e.key.toLowerCase()==='m'&&muzik.src&&!$('muzik').hidden)muzik.paused?muzikCal():muzik.pause();
 });
 window.addEventListener('keydown',e=>{   // C: altyazı aç/kapat
-  if(e.key.toLowerCase()==='c')$('altyazi').style.display=altyaziAcik?'none':'';
+  if(e.key.toLowerCase()==='c'){altyaziAcik=!altyaziAcik;$('altyazi').style.display=altyaziAcik?'':'none';}
 });
 
 // --- Açılış ekranı videosu (opsiyonel oyun/videolar/acilis.mp4): BAŞLA arkasında döner ---
