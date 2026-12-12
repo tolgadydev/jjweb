@@ -87,7 +87,7 @@ düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
 - Seçim şeridi **Alt Şerit** stilidir (alttan yükselen koyu bant + yatay kartlar; karar:
   `docs/arayuz-onerileri.html`); 1–6 tuşları şık seçer.
 - Kaynak HUD'ı üstte pill'lerle durur; `etki`yle değişir, değişimde kısa vurgu animasyonu olur.
-- Son ekranında kaynak özeti de gösterilir; "Baştan oyna" kaynakları başa alır.
+- "Baştan oyna" kaynakları başa alır.
 - Müzik (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
   `acilis.mp4` sessiz oynar. Sahnelerde yalnız videonun kendi sesi duyulur.
 - Son ekranındaki «Ulaşılan sonlar: x / toplam» `localStorage`'da (`kizak1-sonlar`) tutulur; toplam `hikaye.js`'teki `son` düğümlerinden sayılır.

@@ -72,7 +72,6 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 .buyukTus{min-height:52px;padding:0 28px;font:800 18px Orbitron,system-ui;background:var(--acc);
   color:var(--acc-olculu);border:0;border-radius:10px;cursor:pointer}
 .buyukTus:hover{filter:brightness(1.08)}
-#sonDurum{font:600 13px ui-monospace,monospace;color:var(--ink)}
 #sonSayac{font:700 clamp(15px,2.2vw,20px) Orbitron,system-ui;margin:0 0 16px;color:var(--acc)}
 
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -111,7 +110,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="son" class="kaplama"><div>
     <h2 id="sonBaslik"></h2>
     <p id="sonMetin"></p>
-    <p id="sonDurum"></p>
     <p id="sonSayac"></p>
     <button id="tekrar" class="buyukTus">Baştan oyna</button>
   </div></div>
@@ -288,7 +286,6 @@ async function oynat(id){
       tut(ilkVideolar);
       $('sonBaslik').textContent='SON: '+d.baslik;
       $('sonMetin').textContent=d.metin;
-      $('sonDurum').textContent=`⚡ ${Math.round(durum.enerji)} · O₂ ${Math.round(durum.oksijen)} · ⏱ ${zamanYaz(durum.zaman)} · 🔧 ${Math.round(durum.parca)}`;
       $('sonSayac').textContent=`Ulaşılan sonlar: ${sonuKaydet(id)} / ${sonlar.length}`;
       $('son').classList.add('acik');$('tekrar').focus();return;
     }

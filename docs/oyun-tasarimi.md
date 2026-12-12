@@ -48,7 +48,7 @@ HUD pill'leriyle gösterilir.
    `<video>` öğesinde bekler, seçilince yeniden yüklenmeden başlar; `tut()` gereksizleri bırakır.
    (Double buffer; tıklama ile geçiş arasına bekleme eklenmez.)
 6. Seçilen dalın videosu oynar; döngü sürer. `tur: 'son'` düğümüne varınca son ekranı açılır:
-   başlık, metin, kaynak özeti ve «Ulaşılan sonlar: x / toplam» sayacı (`localStorage`,
+   başlık, metin ve «Ulaşılan sonlar: x / toplam» sayacı (`localStorage`,
    `kizak1-sonlar`).
 
 Video dosyası yoksa ya da 20 sn içinde yüklenmezse oynatıcı `sure` kadar yer tutucu kart çizer;
@@ -60,7 +60,7 @@ graf videolarsız oynatılabilir (`?debug` ile "Videoyu atla" ve yol görünür)
 |---|---|---|
 | **Dallan, birleş** | Seçim farklı video oynatır, dallar aynı sonraki soruya bağlanır  | Dal başına 1 video |
 | **Farklı son** | Seçim farklı sona götürür (`C2`) | Son başına 1 video |
-| **Durum (etki/kosul)** | Seçim kaynakları değiştirir; kilitli şık, son özeti ve son seçimi etkiler | Video yok |
+| **Durum (etki/kosul)** | Seçim kaynakları değiştirir; kilitli şık ve son seçimi etkiler | Video yok |
 
 ## Sonlar (üst sınır 5)
 
