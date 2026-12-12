@@ -65,8 +65,9 @@ graf videolarsız oynatılabilir (`?debug` ile "Videoyu atla" ve yol görünür)
 ## Sonlar (üst sınır 5)
 
 `sonSayisi` sonların **üst sınırıdır (5)**; hepsi yazılmamış olabilir (boş kalabilir). Yarışma
-kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_MAVI`, `SON_KEDI`.
-**Tasarım:** Yönelim hep son arıza; son adımın sonucu sonları belirler. Plan:
+kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_KEDI` (Nyan Cat başarısızlığı),
+`SON_RICK` (Rick and Marty başarısızlığı). **Tasarım:** Yönelim hep son arıza; son adımın sonucu
+sonları belirler. Plan:
 
 3. **Dünya'ya dönüş başarılı** — yönelim başarıyla düzeltilirse (video yapılıyor).
 4. **Kara delik — Noel Baba kurtarır** — yönelim başarısızsa; yalnız son adımda (video yapılıyor).
@@ -103,12 +104,15 @@ window.HIKAYE = {
 ```mermaid
 flowchart TD
   S10[S10 Başlangıç] --> S20[S20 İlk arıza] --> C1{C1: Önce hangi arızaya bakalım? — 2 şık}
-  C1 -->|Motor Arızası| S30[S30 Motor arızası] --> C2{C2: Hangi kabloyu keselim?}
-  C1 -->|Yaşam Ünitesi Arızası| S21[S21 Yaşam: yüksek basınç] --> C4{C4: Sıradaki arıza? — geçici}
-  C4 -->|Motor Arızası| S30
-  C4 -.->|Yönelim Arızası| Y2[kilitli: hep son arıza — kara delik/Noel Baba ya da dünya dönüşü]
-  C2 -->|Mavi| S31[S31 Mavi kablo] --> SM((SON_MAVI: Alarm susmadı))
-  C2 -->|Kırmızı| S32[S32 Kırmızı kablo] --> S33[S33 Turbo Kedi] --> SK((SON_KEDI: Kozmo'nun Noeli))
+  C1 -->|Motor| S30[S30 Motor arızası] --> C2{C2: Hangi kabloyu keselim?}
+  C1 -->|Yaşam| S21B[S21 Yaşam arızası] --> C4B{C4B: Basınç yükseliyor. Ne yapalım?}
+  C2 -->|Mavi — doğru| S31[S31 Mavi kablo] --> S21A[S21 Yaşam arızası] --> C4A{C4A: Basınç yükseliyor}
+  C2 -->|Kırmızı| S32[S32 Kırmızı kablo] --> S33[S33 Turbo Kedi] --> SK((SON_KEDI))
+  C4B -->|Ana vanayı kapat — doğru| S22B[S22 Yedek filtre] --> S30B[S30 Motor arızası] --> C2B{C2B: Hangi kablo?}
+  C2B -->|Mavi — doğru| S31B[S31 Mavi kablo] --> S41[S41 Yönelim sorunu]
+  C4A -->|Ana vanayı kapat — doğru| S22A[S22 Yedek filtre] --> S41
+  C4A & C4B -->|Pompa tam güç — yanlış| S23[S23 Yüksek basınç] --> S24[S24 Rick and Morty] --> SR((SON_RICK))
+  S41 --> SY((SON_YAKINDA: devamı yapılıyor — kara delik/Noel Baba ya da dünya dönüşü))
 ```
 
 ## Sahne / soru ekleme

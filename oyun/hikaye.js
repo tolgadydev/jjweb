@@ -18,39 +18,59 @@ window.HIKAYE = {
       // Tasarım: başta 2 şık — Yönelim hep SON arıza (başarısızsa kara delik + Noel Baba, başarılıysa dünya).
       secenekler: [
         { metin: 'Motor Arızası', hedef: 'S30', etki: { zaman: -30 } },
-        { metin: 'Yaşam Ünitesi Arızası', hedef: 'S21', etki: { zaman: -30 } },
+        { metin: 'Yaşam Ünitesi Arızası', hedef: 'S21B', etki: { zaman: -30 } },
       ],
     },
-    S21: { tur: 'klip', baslik: 'Yaşam ünitesi: arıza', video: 'videolar/yasam_ariza.mp4', sure: 10, sonraki: 'C4' },
-    C4: {
+    // --- Arıza aşamaları: aynı VİDEOLAR her iki sıra dalında oynar; devam bağlantıları
+    //     sıraya göre değiştiği için a/b sonekli ikiz düğümler kullanılır (video paylaşımı bedava).
+    //     Sıra 1: Motor -> Yaşam -> Yönelim | Sıra 2: Yaşam -> Motor -> Yönelim (Yönelim hep son). ---
+    S30: { tur: 'klip', baslik: 'Motor arızası', video: 'videolar/motor_ariza.mp4', sure: 10, sonraki: 'C2' },
+    C2: {
+      tur: 'secim', soru: 'Hangi kabloyu keselim?', sure: 10, varsayilan: 0,
+      secenekler: [
+        { metin: 'Mavi', hedef: 'S31', etki: { zaman: -10 } },       // doğru: sonra Yaşam aşaması
+        { metin: 'Kırmızı', hedef: 'S32', etki: { zaman: -10 } },    // yanlış: Turbo Kedi sonuna gider
+      ],
+    },
+    S31: { tur: 'klip', baslik: 'Mavi kablo — motor düzeldi', video: 'videolar/mavi_kesme.mp4', sure: 10, sonraki: 'S21A' },
+    S21A: { tur: 'klip', baslik: 'Yaşam ünitesi: arıza', video: 'videolar/yasam_ariza.mp4', sure: 10, sonraki: 'C4A' },
+    C4A: {
       tur: 'secim', soru: 'Yaşam ünitesinde basınç yükseliyor. Ne yapalım?', sure: 10, varsayilan: 0,
       secenekler: [
-        { metin: '🔧 Ana vanayı kapat, yedek filtreye geçiş yap', hedef: 'S22', etki: { zaman: -20 } },
+        { metin: '🔧 Ana vanayı kapat, yedek filtreye geçiş yap', hedef: 'S22A', etki: { zaman: -20 } },
         { metin: '⚙️ Yedek pompayı tam güçte çalıştır, sistemi zorla', hedef: 'S23', etki: { zaman: -15 } },
       ],
     },
+    S22A: { tur: 'klip', baslik: 'Yedek filtre takıldı', video: 'videolar/yedek-filtre.mp4', sure: 10, sonraki: 'S41' },
     S23: { tur: 'klip', baslik: 'Yüksek basınç — yanlış hamle', video: 'videolar/yasam-yuksek-basinc.mp4', sure: 10, sonraki: 'S24' },
     S24: { tur: 'klip', baslik: 'Rick and Morty', video: 'videolar/rick_morty.mp4', sure: 10, sonraki: 'SON_RICK' },
     SON_RICK: { tur: 'son', sonNo: 5, baslik: 'Rick and Morty', metin: 'Basınç kontrolsüz büyüdü ve kabin bir portala dönüştü. Rick ile Morty gemiye düştü: "Bizi takip etme!" — ve MEOW-26 boyutlar arasında kayboldu. Noel bu kez başka bir evrende kutuluyor.' },
-    S22: { tur: 'klip', baslik: 'Yedek filtre takıldı', video: 'videolar/yedek-filtre.mp4', sure: 10, sonraki: 'S41' },
+    S32: { tur: 'klip', baslik: 'Kırmızı kablo', video: 'videolar/kirmizi-kesme.mp4', sure: 10, sonraki: 'S33' },
+    S33: { tur: 'klip', baslik: 'Turbo Kedi', video: 'videolar/nyan-cat.mp4', sure: 10, sonraki: 'SON_KEDI' },
+    SON_KEDI: { tur: 'son', sonNo: 2, baslik: "Kozmo'nun Noeli", metin: "Motor patladı ama Kozmo turbo moda geçti. Ekip gökkuşağının peşinde Dünya'ya ulaştı." },
+    S21B: { tur: 'klip', baslik: 'Yaşam ünitesi: arıza', video: 'videolar/yasam_ariza.mp4', sure: 10, sonraki: 'C4B' },
+    C4B: {
+      tur: 'secim', soru: 'Yaşam ünitesinde basınç yükseliyor. Ne yapalım?', sure: 10, varsayilan: 0,
+      secenekler: [
+        { metin: '🔧 Ana vanayı kapat, yedek filtreye geçiş yap', hedef: 'S22B', etki: { zaman: -20 } },
+        { metin: '⚙️ Yedek pompayı tam güçte çalıştır, sistemi zorla', hedef: 'S23', etki: { zaman: -15 } },
+      ],
+    },
+    S22B: { tur: 'klip', baslik: 'Yedek filtre takıldı', video: 'videolar/yedek-filtre.mp4', sure: 10, sonraki: 'S30B' },
+    S30B: { tur: 'klip', baslik: 'Motor arızası', video: 'videolar/motor_ariza.mp4', sure: 10, sonraki: 'C2B' },
+    C2B: {
+      tur: 'secim', soru: 'Hangi kabloyu keselim?', sure: 10, varsayilan: 0,
+      secenekler: [
+        { metin: 'Mavi', hedef: 'S31B', etki: { zaman: -10 } },
+        { metin: 'Kırmızı', hedef: 'S32', etki: { zaman: -10 } },
+      ],
+    },
+    S31B: { tur: 'klip', baslik: 'Mavi kablo — motor düzeldi', video: 'videolar/mavi_kesme.mp4', sure: 10, sonraki: 'S41' },
     S41: { tur: 'klip', baslik: 'Yönelim: sorun', video: 'videolar/yonelim-sorunu.mp4', sure: 10, sonraki: 'SON_YAKINDA' },
     SON_YAKINDA: { tur: 'son', baslik: 'Devam ediyor…', metin: 'Yönelim sahnesinin son videoları yapılıyor — kara delik/Noel Baba ve dünya dönüşü burada eklenecek.' },
     // Gizli sahne: graf'tan ERİŞİLMEZ; son ekranında "KOZMO" yazılınca oynatıcı özel olarak açar
     // (oyun/index.html). Videosu: videolar/gizli-sahne.mp4 (yapılıyor). sonraki alanı hiç kullanılmaz,
     // yalnız zincir-kontrol zorunluluğu için var.
     GIZLI_KOZMO: { tur: 'klip', gizli: true, baslik: 'Gizli sahne', video: 'videolar/gizli-sahne.mp4', sure: 10, sonraki: 'S20' },
-    S30: { tur: 'klip', baslik: 'Motor arızası', video: 'videolar/motor_ariza.mp4', sure: 10, sonraki: 'C2' },
-    C2: {
-      tur: 'secim', soru: 'Hangi kabloyu keselim?', sure: 10, varsayilan: 0,
-      secenekler: [
-        { metin: 'Mavi', hedef: 'S31', etki: { zaman: -10 } },
-        { metin: 'Kırmızı', hedef: 'S32', etki: { zaman: -10 } },
-      ],
-    },
-    S31: { tur: 'klip', baslik: 'Mavi kablo', video: 'videolar/mavi_kesme.mp4', sure: 10, sonraki: 'SON_MAVI' },
-    S32: { tur: 'klip', baslik: 'Kırmızı kablo', video: 'videolar/kirmizi-kesme.mp4', sure: 10, sonraki: 'S33' },
-    S33: { tur: 'klip', baslik: 'Turbo Kedi', video: 'videolar/nyan-cat.mp4', sure: 10, sonraki: 'SON_KEDI' },
-    SON_MAVI: { tur: 'son', sonNo: 1, baslik: 'Alarm susmadı', metin: 'Mavi kablo alarmı tetikledi, motor çalışmadı. Ekip Noel gecesini gemide geçiriyor.' },
-    SON_KEDI: { tur: 'son', sonNo: 2, baslik: "Kozmo'nun Noeli", metin: "Motor patladı ama Kozmo turbo moda geçti. Ekip gökkuşağının peşinde Dünya'ya ulaştı." },
   },
 };
