@@ -31,3 +31,4 @@ Her dosya için bir satır; yarışma kuralı gereği lisanssız ses eklenmez.
 | Dosya | Kaynak / yapan | Lisans |
 |---|---|---|
 | `muzik.mp3` (açılış) | Dosya etiketi: "Jingle Bells", USAF Band of Mid America | Etikette "Free"; indirildiği adres eklenecek |
+| `sesler/portal.mp3` (S24) | Ekipten gelen WhatsApp ses kaydı, 20. saniyeden sonrası | Ekip kullanım izni olduğunu bildirdi (12.12.2026); izin veren ve kaynak eklenecek |

@@ -47,7 +47,8 @@ window.HIKAYE = {
     },
     S22A: { tur: 'klip', baslik: 'Yedek filtre takıldı', video: 'videolar/yedek-filtre.mp4', sure: 10, sonraki: 'S41' },
     S23: { tur: 'klip', baslik: 'Yüksek basınç — yanlış hamle', video: 'videolar/yasam-yuksek-basinc.mp4', sure: 10, sonraki: 'S24' },
-    S24: { tur: 'klip', baslik: 'Rick and Morty', video: 'videolar/rick_morty.mp4', sure: 10, sonraki: 'SON_RICK' },
+    S24: { tur: 'klip', baslik: 'Rick and Morty', video: 'videolar/rick_morty.mp4', sure: 10, sonraki: 'SON_RICK',
+      efektler: [{ ses: 'sesler/portal.mp3', an: 0, seviye: 0.35 }] },   // portal 1,0. sn'de açılır; ses 1 sn önce girer, son ekranında biter
     SON_RICK: { tur: 'son', sonNo: 5, baslik: 'Rick and Morty', metin: 'Basınç kontrolsüz büyüdü ve kabin bir portala dönüştü. Rick ile Morty gemiye düştü: "Bizi takip etme!" — ve MEOW-26 boyutlar arasında kayboldu. Noel bu kez başka bir evrende kutuluyor.' },
     S32: { tur: 'klip', baslik: 'Kırmızı kablo', video: 'videolar/kirmizi-kesme.mp4', sure: 10, sonraki: 'S33' },
     S33: { tur: 'klip', baslik: 'Turbo Kedi', video: 'videolar/nyan-cat.mp4', sure: 10, sonraki: 'SON_KEDI' },

@@ -202,7 +202,7 @@ function sesleriHazirla(dugumler){
     if(n.muzik)sesOgesi(muzikAyari(n.muzik).ses);
     (n.efektler||[]).forEach(e=>sesOgesi(e.ses));}}
 function efektCal({ses,seviye=.5}){
-  const a=sesOgesi(ses);a.volume=seviye;a.currentTime=0;a.play().catch(()=>{});}
+  const a=sesOgesi(ses);clearInterval(gecisler.get(a));a.volume=seviye;a.currentTime=0;a.play().catch(()=>{});}
 
 const gecisler=new Map();   // <audio> -> ses seviyesi geçişinin zamanlayıcısı
 function seviyeyeGetir(a,hedef){   // 1 sn'de yumuşak geçiş; 0'a inen durur
@@ -381,7 +381,7 @@ $('basla').onclick=()=>{
 $('tekrar').onclick=()=>{
   $('son').classList.remove('acik');
   Object.assign(durum,BASLANGIC);   // kaynaklar da başa döner
-  muzikDegis(null);                 // son müziği başa taşınmaz; ilk sahne kendi müziğini başlatır
+  muzikDegis(null);for(const a of sesler.values())if(!a.paused)seviyeyeGetir(a,0);   // sonun müziği ve efekti başa taşınmaz
   yol=[];oynat(H.baslangic);};
 
 // --- Klavye: fare yasak — her ekran klavyeyle kullanılır ---
