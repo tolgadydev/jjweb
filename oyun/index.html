@@ -109,7 +109,7 @@ p#sonMetinEn{display:inline-block;background:rgba(0,0,0,.62);border-radius:8px;p
   color:var(--ink);border:1px solid var(--cam-cizgi);border-radius:10px;cursor:pointer}
 .ikincilTus:hover{border-color:var(--acc);color:var(--acc)}
 /* Akış haritası (oyun sonu): seçimler + sahneler, bir adıma dönüp devam etme */
-#akis{z-index:6}
+#akis{z-index:6;background:rgba(7,10,22,.97)}
 #akisListe{width:min(760px,92%);max-height:52vh;overflow:auto;text-align:left;display:flex;
   flex-direction:column;gap:6px;margin:0 0 10px;padding:4px}
 #akisListe button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:8px;
@@ -171,7 +171,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <h2>AKIŞ</h2>
     <p id="akisAlt">Bu oyundaki seçimlerin ve sahnelerin haritası — bir satıra dönüp oradan devam edebilirsin.</p>
     <div id="akisListe"></div>
-    <p class="altNot" style="margin:10px 0 14px">↑/↓ gez · Enter: o adıma dön · Esc/A: kapat</p>
+    <p class="altNot" style="margin:10px 0 14px">Oklarla gez · Enter: o adıma dön · Esc/A: kapat</p>
     <button id="akisKapat" class="buyukTus">Kapat</button>
   </div></div>
 </div>
@@ -454,7 +454,8 @@ $('tekrar').onclick=()=>{
 window.addEventListener('keydown',e=>{   // başlangıç ekranı: Enter ya da 1 = BAŞLA
   if(document.getElementById('kaplamaBasla')&&(e.key==='Enter'||e.key==='1')){e.preventDefault();$('basla').click();}
 });
-window.addEventListener('keydown',e=>{   // son ekranı: 1/Enter = baştan oyna
+window.addEventListener('keydown',e=>{   // son ekranı: 1/Enter = baştan oyna (akış açıkken devre dışı)
+  if($('akis').classList.contains('acik'))return;
   if($('son').classList.contains('acik')){
     if(e.key==='Enter'){e.preventDefault();$('tekrar').click();}
     else if(e.key==='1'){$('tekrar').click();}
@@ -465,9 +466,10 @@ window.addEventListener('keydown',e=>{   // son ekranı: 1/Enter = baştan oyna
 let akisSecili=0;const akisButonAdim=[];
 function akisAc(){
   if(!$('son').classList.contains('acik'))return;
+  $('son').classList.remove('acik');   // son ekranı gizlenir: akış temiz ekranda görünür
   akisCiz();$('akis').classList.add('acik');akisSeciliCiz();
 }
-function akisKapat(){$('akis').classList.remove('acik');$('tekrar').focus();}
+function akisKapat(){$('akis').classList.remove('acik');$('son').classList.add('acik');$('tekrar').focus();}
 function akisCiz(){
   const liste=$('akisListe');liste.innerHTML='';akisButonAdim.length=0;
   adimlar.forEach((a,i)=>{
