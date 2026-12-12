@@ -4,100 +4,326 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KIZAK-1: Noel'e Dönüş</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0d1f;--panel:#161a3a;--line:#2c3266;--ink:#eef0ff;--mute:#a9add6;--acc:#7dff5a;--red:#ff4d5e}
+/* Tema: koyu cam paneller (düz beyaz zemin yok). Renkleri buradan değiştir. */
+:root{
+  color-scheme:dark;
+  --bg:#070a16; --ink:#eef1ff; --mute:#a9b0d6;
+  --acc:#7dff5a; --acc-olculu:#0a2a12; --red:#ff5d6e; --amber:#ffd84a;
+  --cam:rgba(10,14,26,.62);          /* panel zemini: hafif şeffaf */
+  --cam-satir:rgba(255,255,255,.07); /* şık satırı */
+  --cam-cizgi:rgba(255,255,255,.14);
+  --cam-hover:rgba(28,38,66,.75);
+  --bulanik:blur(16px) saturate(1.2);
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
 main{max-width:1180px;margin:0 auto;padding:16px}
-h1{font:700 clamp(26px,4vw,40px)/1.05 "Pixelify Sans",monospace;margin:0 0 12px}
-.ekran{position:relative;aspect-ratio:16/9;background:#000;border:4px solid var(--line);border-radius:6px;overflow:hidden}
-.ekran video,.ekran canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter-spacing:.5px}
+.ekran{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--cam-cizgi);border-radius:10px;overflow:hidden;box-shadow:0 10px 40px #0009}
+.ekran video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ekran canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .gizli{visibility:hidden}
-#secim{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,#000c 35%);display:none}
+
+/* Üst bilgi: kaynak HUD'ı + sahne etiketi (videoyu kapatmayan cam pill'ler) */
+#hud{position:absolute;top:10px;left:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pil{display:flex;gap:6px;align-items:center;background:var(--cam);border:1px solid var(--cam-cizgi);
+  -webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik);
+  border-radius:999px;padding:4px 12px;font:600 13px/1 ui-monospace,monospace;transition:transform .2s}
+.pil.etiket{color:var(--mute);font-family:system-ui}
+.pil.firla{animation:firla .6s}
+@keyframes firla{30%{transform:scale(1.14)}}
+.pil .poz{color:var(--acc)} .pil .neg{color:var(--red)}
+
+/* Seçim şeridi (Alt Şerit stili): videonun son karesinin üstünde, alttan yükselen
+   koyu bant + yatay kaydırılabilir şık kartları. Video en az kapanır. */
+#secim{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;display:none;
+  background:linear-gradient(transparent,rgba(0,0,0,.55) 30%,rgba(0,0,0,.9) 75%)}
 #secim.acik{display:block}
-#soru{font:700 clamp(16px,2.4vw,24px) "Pixelify Sans",monospace;margin:0 0 10px;text-shadow:0 2px 0 #000}
-#secenekler{display:flex;flex-wrap:wrap;gap:10px}
-#secenekler button{flex:1 1 220px;min-height:52px;font:700 17px "Pixelify Sans",monospace;background:var(--panel);color:var(--ink);border:3px solid var(--acc);border-radius:6px;cursor:pointer}
-#secenekler button.secildi{background:var(--acc);color:#06210a}
-#sayac{height:6px;background:var(--acc);margin-top:10px;transition:width .2s linear}
-#son{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px;background:#000d}
-#son.acik{display:grid}
-#son h2{font:700 clamp(28px,5vw,48px) "Pixelify Sans",monospace;margin:0 0 8px;color:var(--acc)}
-#basla{position:absolute;inset:0;margin:auto;width:180px;height:64px;font:700 22px "Pixelify Sans",monospace;background:var(--acc);color:#06210a;border:0;border-radius:6px;cursor:pointer}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#soru{font:700 clamp(15px,2.2vw,21px)/1.3 Orbitron,system-ui;margin:0 0 12px;text-shadow:0 2px 10px #000}
+#secenekler{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+#secenekler button{flex:0 0 auto;display:flex;gap:12px;align-items:center;text-align:left;min-width:210px;
+  padding:12px 14px;background:rgba(14,18,32,.72);border:1px solid var(--cam-cizgi);border-radius:12px;color:var(--ink);
+  font:500 15px/1.4 system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s;
+  -webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik)}
+#secenekler button:hover:not(:disabled){background:rgba(24,32,54,.85);border-color:var(--acc)}
+#secenekler button.secildi{background:rgba(125,255,90,.18);border-color:var(--acc)}
+#secenekler button:disabled{opacity:.42;cursor:not-allowed}
+#secenekler .no{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(125,255,90,.14);color:var(--acc);
+  display:grid;place-content:center;font:700 13px ui-monospace,monospace}
+#secenekler .uyari{margin-left:auto;color:var(--amber);font-size:12px;white-space:nowrap}
+#sureCubuk{height:4px;border-radius:2px;background:var(--acc);margin-top:10px;transition:width .2s linear}
+#secim:not(.sureli) #sureCubuk{display:none}
+
+/* Başlangıç ve son kaplamaları */
+.kaplama{position:absolute;inset:0;display:none;place-content:center;justify-items:center;text-align:center;
+  padding:24px;background:rgba(4,7,16,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.kaplama.acik{display:grid}
+.kaplama h2{font:800 clamp(22px,4vw,40px)/1.15 Orbitron,system-ui;margin:0 0 10px}
+.kaplama p{max-width:640px;margin:0 0 14px;color:var(--mute)}
+.etiketNo{background:rgba(125,255,90,.14);color:var(--acc);border:1px solid rgba(125,255,90,.3);
+  border-radius:999px;padding:4px 14px;font:700 13px ui-monospace,monospace;margin-bottom:12px}
+.buyukTus{min-height:52px;padding:0 28px;font:800 18px Orbitron,system-ui;background:var(--acc);
+  color:var(--acc-olculu);border:0;border-radius:10px;cursor:pointer}
+.buyukTus:hover{filter:brightness(1.08)}
+#sonDurum{font:600 13px ui-monospace,monospace;color:var(--ink)}
+
+/* Otomatik oynatma engellenirse */
+#devamTikla{display:none;place-content:center;position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#devamTikla.acik{display:grid}
+#devamTikla span{background:var(--cam);border:1px solid var(--cam-cizgi);border-radius:999px;
+  padding:12px 22px;font:600 15px system-ui}
+
+/* Alt geliştirici şeridi */
 .alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
-.alt button{min-height:44px;padding:0 14px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:6px;cursor:pointer}
+.alt button{min-height:44px;padding:0 14px;background:var(--cam-satir);color:var(--ink);border:2px solid var(--cam-cizgi);border-radius:6px;cursor:pointer}
 #yol{font-family:ui-monospace,monospace}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+@media (max-width:640px){
+  main{padding:10px}
+  .pil{font-size:11px;padding:3px 9px}
+  #secenekler button{min-width:170px;font-size:14px}
+  #secenekler .uyari{white-space:normal}
+  #secim{padding:44px 12px 12px}
+}
 </style>
 </head>
 <body>
 <main>
-<h1>KIZAK-1: Noel'e Dönüş</h1>
+<h1 id="hBaslik"></h1>
 <div class="ekran" id="ekran">
-  <video id="va" playsinline preload="auto"></video>
-  <video id="vb" playsinline preload="auto" class="gizli"></video>
+  <video id="video" playsinline preload="auto" class="gizli"></video>
   <canvas id="yer" width="1280" height="720" class="gizli"></canvas>
-  <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
-  <div id="son"><div><h2 id="sonBaslik"></h2><p id="sonMetin"></p><button id="tekrar" class="alt">Baştan oyna</button></div></div>
-  <button id="basla">BAŞLA</button>
+  <div id="hud"></div>
+  <div id="devamTikla"><span>▶ Devam etmek için tıkla</span></div>
+  <div id="secim"><div id="panel">
+    <p id="soru"></p>
+    <div id="secenekler"></div>
+    <div id="sureCubuk"></div>
+  </div></div>
+  <div id="kaplamaBasla" class="kaplama acik"><div>
+    <h2 id="baslaBaslik"></h2>
+    <p id="baslaTanim"></p>
+    <button id="basla" class="buyukTus">BAŞLA</button>
+    <p style="font-size:13px;margin-top:10px">Şık seçimi: tıkla ya da 1–6 tuşları</p>
+  </div></div>
+  <div id="kaplamaSon" class="kaplama"><div>
+    <div id="sonEtiket" class="etiketNo"></div>
+    <h2 id="sonBaslik"></h2>
+    <p id="sonMetin"></p>
+    <p id="sonDurum"></p>
+    <button id="tekrar" class="buyukTus">Baştan oyna</button>
+  </div></div>
 </div>
 <div class="alt">
   <span>Yol: <span id="yol">-</span></span>
   <label><input type="checkbox" id="kareGoster" checked> Kare kimliklerini göster</label>
+  <button id="muzik" class="gizli">🎵 Müzik</button>
 </div>
 </main>
 <script src="hikaye.js"></script>
 <script>
 {
 const H=window.HIKAYE,$=id=>document.getElementById(id);
-const V=[$('va'),$('vb')],yer=$('yer'),g=yer.getContext('2d');
-let aktif=0,yol=[];
-const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+$('hBaslik').textContent=H.baslik||"KIZAK-1: Noel'e Dönüş";
+$('baslaBaslik').textContent=H.baslik||'';
+$('baslaTanim').textContent=H.tanim||'';
 
-// Videonun yüklenip yüklenemediğine bakar; yüklenemezse yer tutucu kullanılır.
-function yukle(el,src){return new Promise(res=>{if(!src)return res(false);let bitti=false;const son=v=>{if(!bitti){bitti=true;res(v);}};
-  el.oncanplay=()=>son(true);el.onerror=()=>son(false);el.src=src;el.load();setTimeout(()=>son(false),5000);});}
+// --- Durum (kaynaklar) ------------------------------------------------------
+const KAYNAK={enerji:'⚡',oksijen:'O₂',zaman:'⏱',parca:'🔧'};
+const KAYNAK_AD={enerji:'enerji',oksijen:'oksijen',zaman:'zaman',parca:'yedek parça'};
+const durum={enerji:60,oksijen:100,zaman:360,parca:3,...(H.durum||{})};
+const BASLANGIC={...durum};   // "Baştan oyna" bununla sıfırlar
+let yol=[];
 
-function yerTutucu(d,k,dongu){
-  g.fillStyle='#0b0d1f';g.fillRect(0,0,1280,720);g.fillStyle='#161a3a';g.fillRect(80,120,1120,480);
-  g.fillStyle='#7dff5a';g.font='700 56px "Pixelify Sans",monospace';g.fillText(d.id+(dongu?' (bekleme döngüsü)':''),120,220);
-  g.fillStyle='#eef0ff';g.font='500 40px "Pixelify Sans",monospace';g.fillText(d.baslik||d.soru||'',120,290);
-  g.fillStyle='#a9add6';g.font='28px system-ui';g.fillText('Video henüz yok: '+(d.video||d.bekleme),120,350);
-  if($('kareGoster').checked){g.fillStyle='#ffd84a';g.font='700 36px monospace';g.fillText('giriş '+(d.giris||d.kare),120,440);g.fillText('çıkış '+(d.cikis||d.kare),880,440);}
-  g.fillStyle='#2c3266';g.fillRect(120,520,1040,16);g.fillStyle='#7dff5a';g.fillRect(120,520,1040*k,16);}
-
-// Bir klibi oynatır; bitişinden ~1 kare önce çözülür, böylece sonraki klip hemen devralır.
-async function klip(d,dongu=false,durdur=null){
-  const el=V[1-aktif],var_=await yukle(el,dongu?d.bekleme:d.video);
-  if(!var_){yer.classList.remove('gizli');const sure=(dongu?4:d.sure)*1000;
-    do{const t0=performance.now();while(performance.now()-t0<sure){yerTutucu(d,(performance.now()-t0)/sure,dongu);await bekle(33);}}while(dongu&&!(durdur&&durdur()));
-    return;}
-  el.loop=false;el.currentTime=0;await el.play().catch(()=>{});
-  el.classList.remove('gizli');V[aktif].classList.add('gizli');V[aktif].pause();yer.classList.add('gizli');aktif=1-aktif;
-  await new Promise(res=>{const kontrol=()=>{const kalan=el.duration-el.currentTime;
-      if(kalan<=0.045||el.ended){if(dongu&&!(durdur&&durdur())){el.currentTime=0;el.play();}else return res();}
-      el.requestVideoFrameCallback?el.requestVideoFrameCallback(kontrol):setTimeout(kontrol,15);};kontrol();});}
-
-function secim(d){return new Promise(async res=>{
-  let secilen=null;$('soru').textContent=d.soru;
-  $('secenekler').innerHTML='';d.secenekler.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.metin;
-    b.onclick=()=>{if(secilen!==null)return;secilen=i;b.classList.add('secildi');};$('secenekler').appendChild(b);});
-  $('secim').classList.add('acik');const t0=performance.now();
-  const sayac=setInterval(()=>{const k=1-(performance.now()-t0)/(d.sure*1000);$('sayac').style.width=Math.max(0,k*100)+'%';
-    if(k<=0&&secilen===null){secilen=d.varsayilan;$('secenekler').children[secilen].classList.add('secildi');}},100);
-  await klip(d,true,()=>secilen!==null);   // döngü, seçim yapılınca döngü sonunda (hub karesinde) biter
-  clearInterval(sayac);$('secim').classList.remove('acik');res(d.secenekler[secilen].hedef);});}
-
-async function oynat(id){
-  const d={id,...H.dugumler[id]};yol.push(id);$('yol').textContent=yol.join(' → ');
-  if(d.tur==='son'){$('sonBaslik').textContent='SON: '+d.baslik;$('sonMetin').textContent=d.metin;$('son').classList.add('acik');return;}
-  if(d.tur==='klip'){await klip(d);return oynat(d.sonraki);}
-  if(d.tur==='secim')return oynat(await secim(d));}
-
-$('basla').onclick=()=>{$('basla').remove();oynat(H.baslangic);};
-$('tekrar').onclick=()=>{$('son').classList.remove('acik');yol=[];oynat(H.baslangic);};
+// HUD pill'lerini kur
+const hudDeger={};
+for(const k of Object.keys(KAYNAK)){
+  const p=document.createElement('span');p.className='pil';
+  p.innerHTML=`${KAYNAK[k]} <span></span>`;
+  hudDeger[k]=p.lastChild;
+  $('hud').append(p);
 }
+const zamanYaz=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+function hudGuncelle(){for(const k in hudDeger)hudDeger[k].textContent=k==='zaman'?zamanYaz(durum[k]):Math.round(durum[k]);}
+function hudFirla(k){const p=hudDeger[k].parentElement;p.classList.remove('firla');void p.offsetWidth;p.classList.add('firla');}
+function etkiUygula(e){if(!e)return;
+  for(const[k,v]of Object.entries(e)){if(!(k in KAYNAK)||typeof v!=='number')continue;
+    const once=durum[k];durum[k]=Math.max(0,durum[k]+v);
+    if(durum[k]!==once){hudGuncelle();hudFirla(k);}}}
+function kosulOk(kosul){return Object.entries(kosul).every(([k,v])=>(durum[k]||0)>=v);}
+function kosulYaz(kosul){return 'Gerekli: '+Object.entries(kosul).map(([k,v])=>`${v} ${KAYNAK_AD[k]}`).join(' + ');}
+
+// --- Ön yükleme (temel double buffer) ---------------------------------------
+// Ayrıntılı yükleme şeması başka bir dokümanda netleşecek; burada basit hâli:
+// hedef videolar, panel açıkken / klip oynarken arka planda ısıtılır.
+const havuz=new Map();
+function onYukle(src){
+  if(!src)return Promise.resolve(false);
+  if(havuz.has(src))return havuz.get(src);
+  const vademecum=new Promise(coz=>{
+    const v=document.createElement('video');v.preload='auto';let bitti=false;
+    const son=x=>{if(!bitti){bitti=true;coz(x);}};
+    v.oncanplay=()=>son(true);v.onerror=()=>son(false);
+    v.src=src;v.load();setTimeout(()=>son(false),8000);
+  });
+  havuz.set(src,vademecum);return vademecum;
+}
+
+// --- Yer tutucu (video repoya girmediyse) -----------------------------------
+const g=$('yer').getContext('2d');
+function yerTutucuCiz(d){
+  g.fillStyle='#0a0e1e';g.fillRect(0,0,1280,720);
+  g.strokeStyle='rgba(255,255,255,.08)';g.strokeRect(80,140,1120,440);
+  g.fillStyle='#7dff5a';g.font="700 52px Orbitron,monospace";
+  g.fillText(d.id+(d.tur==='son'?' (son)':''),120,240);
+  g.fillStyle='#eef1ff';g.font="500 34px system-ui";
+  g.fillText((d.baslik||d.soru||'').slice(0,44),120,300);
+  g.fillStyle='#a9b0d6';g.font='24px system-ui';
+  g.fillText('Video henüz repoda yok: '+(d.video||'-'),120,360);
+  if($('kareGoster').checked&&(d.giris||d.kare)){
+    g.fillStyle='#ffd84a';g.font='700 28px monospace';
+    g.fillText('giriş '+(d.giris||d.kare),120,440);
+    if(d.cikis)g.fillText('çıkış '+d.cikis,880,440);
+  }
+}
+
+// --- Klip oynatma: video sonuna kadar oynar, SON KAREDE DURUR ----------------
+function klipOynat(d){return new Promise(coz=>{
+  const el=$('video');
+  $('sahneEtiketi').textContent=d.id+(d.baslik?' · '+d.baslik:'');
+  onYukle(d.video).then(hazir=>{
+    if(!hazir){el.classList.add('gizli');$('yer').classList.remove('gizli');yerTutucuCiz(d);return coz();}
+    $('yer').classList.add('gizli');el.classList.remove('gizli');
+    el.src=d.video;el.currentTime=0;
+    let kapandi=false;
+    const bitir=()=>{if(!kapandi){kapandi=true;coz();}};
+    el.onended=bitir;
+    el.play().catch(async()=>{await tiklaDevam();try{await el.play();}catch{}});
+    const goz=setInterval(()=>{if(el.ended)bitir();if(kapandi)clearInterval(goz);},250);
+  });
+});}
+function tiklaDevam(){return new Promise(coz=>{
+  const b=$('devamTikla');b.classList.add('acik');
+  b.onclick=()=>{b.classList.remove('acik');b.onclick=null;coz();};
+});}
+
+// --- Seçim: panel açılır, sıradaki videolar arka planda yüklenir -------------
+function secim(d){return new Promise(coz=>{
+  const kutu=$('secim'),liste=$('secenekler'),bar=$('sureCubuk');
+  $('soru').textContent=d.soru||'';
+  liste.innerHTML='';
+  const dugmeler=d.secenekler.map((s,i)=>{
+    const b=document.createElement('button');b.type='button';
+    const no=document.createElement('span');no.className='no';no.textContent=i+1;
+    const mtn=document.createElement('span');mtn.className='mtn';mtn.textContent=s.metin;
+    b.append(no,mtn);
+    if(s.kosul&&!kosulOk(s.kosul)){
+      b.disabled=true;
+      const u=document.createElement('span');u.className='uyari';u.textContent=kosulYaz(s.kosul);
+      b.append(u);
+    }
+    b.onclick=()=>bitir(i);
+    liste.append(b);return b;
+  });
+  // Double buffer (temel): bütün hedef videoları panel açıkken ısıt
+  for(const s of d.secenekler){const n=H.dugumler[s.hedef];if(n&&n.video)onYukle(n.video);}
+  kutu.classList.add('acik');kutu.classList.toggle('sureli',!!d.sure);
+  bar.style.width='100%';
+  let bitti=false,sayac=null;
+  function bitir(i){
+    if(bitti)return;bitti=true;
+    if(sayac)clearInterval(sayac);
+    window.removeEventListener('keydown',klavye);
+    const s=d.secenekler[i];
+    dugmeler.forEach((b,j)=>b.classList.toggle('secildi',j===i));
+    etkiUygula(s.etki);
+    setTimeout(()=>{kutu.classList.remove('acik','sureli');coz(s.hedef);},320);
+  }
+  if(d.sure){
+    const t0=performance.now();
+    sayac=setInterval(()=>{
+      const k=1-(performance.now()-t0)/(d.sure*1000);
+      bar.style.width=Math.max(0,k*100)+'%';
+      if(k<=0&&!bitti){
+        let i=d.varsayilan??0;
+        if(dugmeler[i]&&dugmeler[i].disabled)i=dugmeler.findIndex(b=>!b.disabled);
+        if(i>=0)bitir(i);else bitir(dugmeler.length-1);
+      }
+    },100);
+  }
+  const klavye=e=>{
+    const i=e.key.charCodeAt(0)-49; // '1' → 0
+    if(i>=0&&i<dugmeler.length&&!dugmeler[i].disabled)bitir(i);
+  };
+  window.addEventListener('keydown',klavye);
+});}
+
+// --- Son ekranı --------------------------------------------------------------
+async function sonGoster(d){
+  $('sahneEtiketi').textContent=d.id;
+  const el=$('video');
+  if(d.video){
+    const hazir=await onYukle(d.video);
+    if(hazir){
+      $('yer').classList.add('gizli');el.classList.remove('gizli');
+      el.src=d.video;el.currentTime=0;
+      el.play().catch(async()=>{await tiklaDevam();try{await el.play();}catch{}});
+      await new Promise(coz=>{el.onended=coz;const goz=setInterval(()=>{if(el.ended){coz();clearInterval(goz);}},250);});
+    }else{$('yer').classList.remove('gizli');el.classList.add('gizli');yerTutucuCiz(d);}
+  }
+  $('sonEtiket').textContent=`SON ${d.sonNo||'?'} / ${H.sonSayisi||5}`;
+  $('sonBaslik').textContent=d.baslik||'';
+  $('sonMetin').textContent=d.metin||'';
+  $('sonDurum').textContent=`⚡ ${Math.round(durum.enerji)} · O₂ ${Math.round(durum.oksijen)} · ⏱ ${zamanYaz(durum.zaman)} · 🔧 ${Math.round(durum.parca)}`;
+  $('kaplamaSon').classList.add('acik');
+}
+
+// --- Graf yürütücü -----------------------------------------------------------
+async function oynat(id){
+  const n=H.dugumler[id];
+  yol.push(id);$('yol').textContent=yol.join(' → ');
+  if(!n){$('sonBaslik').textContent='Bozuk bağlantı';$('sonMetin').textContent=id+' düğümü hikaye.js içinde yok.';$('sonEtiket').textContent='HATA';$('kaplamaSon').classList.add('acik');return;}
+  const d={id,...n};
+  if(d.tur==='son')return sonGoster(d);
+  if(d.tur==='klip'){
+    const nx=H.dugumler[d.sonraki];           // sıradakini arkada ısıt (double buffer)
+    if(nx&&nx.video)onYukle(nx.video);
+    await klipOynat(d);return oynat(d.sonraki);
+  }
+  if(d.tur==='secim')return oynat(await secim(d));
+}
+
+// --- Başlat / sıfırla --------------------------------------------------------
+function sifirla(){
+  Object.assign(durum,BASLANGIC);hudGuncelle();
+  yol=[];$('yol').textContent='-';
+  $('kaplamaSon').classList.remove('acik');
+  $('secim').classList.remove('acik','sureli');
+  const el=$('video');el.pause();el.removeAttribute('src');el.load();
+  $('video').classList.add('gizli');$('yer').classList.remove('gizli');
+  yerTutucuCiz({id:'…',baslik:''});
+}
+$('basla').onclick=()=>{$('kaplamaBasla').classList.remove('acik');sifirla();oynat(H.baslangic);};
+$('tekrar').onclick=()=>{sifirla();oynat(H.baslangic);};
+
+// --- Müzik: oyunun tek ses katmanı (opsiyonel oyun/muzik.mp3) ----------------
+try{
+  const m=new Audio('muzik.mp3');m.loop=true;m.volume=.35;
+  m.addEventListener('canplaythrough',()=>{
+    const b=$('muzik');b.classList.remove('gizli');
+    b.onclick=()=>{if(m.paused){m.play();b.textContent='🎵 Müzik: açık';}else{m.pause();b.textContent='🎵 Müzik: kapalı';}};
+  },{once:true});
+  m.addEventListener('error',()=>$('muzik').classList.add('gizli'),{once:true});
+  m.load();
+}catch{}
+
+// --- Sahne etiketi + ilk çizim ----------------------------------------------
+const etiket=document.createElement('span');etiket.className='pil etiket';etiket.id='sahneEtiketi';
+$('hud').prepend(etiket);
+hudGuncelle();
 </script>
 </body>
 </html>
