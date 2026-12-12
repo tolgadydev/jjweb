@@ -300,11 +300,14 @@ async function hazirMi(src){
   clearTimeout(uyari);$('yukleniyor').hidden=true;return ok;}
 
 // Gizli videoyu başlatır ve görünür yapar; önceki video o ana kadar son karesinde kalır.
+// el === aktif olabilir (akıştan az önce izlenen sahneye atlama): kendini gizleyip
+// durdurmasın — bittiği yerden değil baştan oynatmak için currentTime sıfırlanır.
 async function goster(el,dongu){
   el.loop=dongu;
+  try{if(el.ended)el.currentTime=0;}catch{}
   try{await el.play();}catch{return false;}
+  if(aktif&&aktif!==el){aktif.classList.add('gizli');aktif.pause();}
   el.classList.remove('gizli');yer.classList.add('gizli');
-  if(aktif){aktif.classList.add('gizli');aktif.pause();}
   aktif=el;return true;}
 
 function yerTutucu(d,k){
