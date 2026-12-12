@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Proje: jjweb (Jingle Web Jam 2026)
 
-Seçimli, video ara sahneli web oyunu: **"KIZAK-1: Noel'e Dönüş"**. Yarışma: 12 Aralık 2026,
+Seçimli, video ara sahneli web oyunu: **"MEOW-26: Noel'e Dönüş"**. Yarışma: 12 Aralık 2026,
 TED Üniversitesi (`docs/yarisma.md`). Videoları Gemini (Veo) üretir. Claude'un işi
 **tutarlılık**: karakterler değişmesin, sahneler arası geçiş kopmasın.
 
@@ -91,9 +91,12 @@ düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
 - "Baştan oyna" kaynakları başa alır.
 - Ses katmanları: videonun sesi + sahne müziği (`muzik`) + efektler (`efektler`, videonun `currentTime`'ına bağlı); alanlar ve
   lisans tablosu `docs/sesler.md`. `<audio>` ile çalar; Web Audio'ya çevirme, `file://` ile açılınca dosyalar okunamaz.
+- Klavyeyle tam kullanım (fare gerekmez): başlangıçta Enter/1 = BAŞLA, şıklar 1–6, son ekranında
+  1/Enter = baştan oyna, M = müziği aç/kapat. Gizli sahne: son ekranında "KOZMO" yazılır
+  (bulunduğu `localStorage meow26-gizli`'de; sayaç son ekranında 0/1–1/1).
 - Açılış müziği (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
   `acilis.mp4` sessiz oynar.
-- Son ekranındaki «Ulaşılan sonlar: x / toplam» `localStorage`'da (`kizak1-sonlar`) tutulur; toplam `hikaye.js`'teki `son` düğümlerinden sayılır.
+- Son ekranındaki «Ulaşılan sonlar: x / toplam» `localStorage`'da (`meow26-sonlar`) tutulur; toplam `hikaye.js`'teki `son` düğümlerinden sayılır.
 
 ### Eski doküman
 
