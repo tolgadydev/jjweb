@@ -27,42 +27,46 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
   border:1px solid var(--cam-cizgi);-webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik);
   border-radius:6px;z-index:3}
 
-/* Seçim şeridi v2 (Alt Şerit): alttan yükselen koyu bant, soru üstünde "KARAR ANI"
-   rozeti, yatay şık kartları (cam gradyan + hover yükselme + sıralı giriş animasyonu). */
+/* Seçim şeridi v2-noel (Alt Şerit): alttan yükselen koyu bant, "NOEL KARARI" rozeti,
+   şeffaf altın çerçeveli şık kartları, kar yağışı ve sıralı giriş animasyonu. */
 #secim{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:56px 18px 16px;display:none;
-  background:linear-gradient(transparent,rgba(0,0,0,.5) 28%,rgba(0,0,0,.92) 72%)}
+  background:linear-gradient(transparent,rgba(26,6,10,.45) 28%,rgba(20,4,8,.94) 72%)}
 #secim.acik{display:block}
 #soru{font:700 clamp(16px,2.3vw,22px)/1.35 Orbitron,system-ui;margin:0 0 14px;letter-spacing:.3px;text-shadow:0 2px 10px #000}
-#soru::before{content:'KARAR ANI';display:block;width:fit-content;margin-bottom:9px;padding:3px 12px;
-  border-radius:999px;background:rgba(125,255,90,.13);border:1px solid rgba(125,255,90,.4);
-  color:var(--acc);font:700 11px/1.4 ui-monospace,monospace;letter-spacing:2.5px}
+#soru::before{content:'NOEL KARARI';display:block;width:fit-content;margin-bottom:9px;padding:3px 12px;
+  border-radius:999px;background:rgba(255,190,90,.12);border:1px solid rgba(255,200,110,.45);
+  color:#ffd98a;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:2.5px}
 #secenekler{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;
-  scrollbar-width:thin;scrollbar-color:rgba(125,255,90,.35) transparent}
+  scrollbar-width:thin;scrollbar-color:rgba(255,200,110,.35) transparent}
 #secenekler::-webkit-scrollbar{height:6px}
-#secenekler::-webkit-scrollbar-thumb{background:rgba(125,255,90,.3);border-radius:3px}
+#secenekler::-webkit-scrollbar-thumb{background:rgba(255,200,110,.3);border-radius:3px}
 #secenekler button{flex:0 0 auto;display:flex;gap:12px;align-items:center;text-align:left;min-width:235px;
   padding:14px 16px;border-radius:14px;color:var(--ink);cursor:pointer;
-  background:linear-gradient(165deg,rgba(32,42,72,.85),rgba(12,16,34,.82));
-  border:1px solid var(--cam-cizgi);
+  background:rgba(10,14,26,.4);
+  border:1.5px solid #e8a12b;
   font:500 15px/1.45 system-ui,sans-serif;
   transition:transform .18s,border-color .18s,box-shadow .18s;
-  box-shadow:0 4px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
   -webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik)}
-#secenekler button:hover:not(:disabled){transform:translateY(-3px);border-color:rgba(125,255,90,.6);
-  box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 22px rgba(125,255,90,.16)}
-#secenekler button.secildi{border-color:var(--acc);
-  background:linear-gradient(165deg,rgba(125,255,90,.2),rgba(12,16,34,.85));
-  box-shadow:0 0 24px rgba(125,255,90,.25)}
-#secenekler button:disabled{opacity:.45;cursor:not-allowed;border-style:dashed}
+#secenekler button:hover:not(:disabled){transform:translateY(-3px);border-color:#ffd98a;
+  box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 22px rgba(255,200,110,.25)}
+#secenekler button.secildi{border-color:#ffd98a;
+  background:rgba(255,200,110,.12);
+  box-shadow:0 0 24px rgba(255,200,110,.3)}
+#secenekler button:disabled{opacity:.5;cursor:not-allowed}
 .no{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-content:center;
-  font:800 14px ui-monospace,monospace;color:var(--acc);
-  background:linear-gradient(150deg,rgba(125,255,90,.26),rgba(125,255,90,.06));
-  border:1px solid rgba(125,255,90,.35)}
-#secenekler button.secildi .no{background:var(--acc);color:var(--acc-olculu)}
-.uyari{margin-left:auto;color:var(--amber);font-size:12px;white-space:nowrap}
+  font:800 14px ui-monospace,monospace;color:#ffd98a;
+  background:rgba(255,190,90,.14);
+  border:1px solid rgba(255,200,110,.4)}
+#secenekler button.secildi .no{background:#ffd98a;color:#3a1d05}
+.uyari{margin-left:auto;color:#ffd98a;font-size:12px;white-space:nowrap}
 #sayac{height:4px;margin-top:10px;border-radius:2px;
-  background:linear-gradient(90deg,var(--acc),var(--amber));
-  box-shadow:0 0 12px rgba(125,255,90,.45);transition:width .2s linear}
+  background:linear-gradient(90deg,#ffd98a,#ff6b6b);
+  box-shadow:0 0 12px rgba(255,200,110,.5);transition:width .2s linear}
+/* Kar yağışı (Noel teması) */
+.kar{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.kar i{position:absolute;top:-10px;border-radius:50%;background:rgba(255,255,255,.85);animation:karYag linear infinite}
+@keyframes karYag{to{transform:translateY(600px)}}
 /* Giriş animasyonu: soru önce, kartlar sırayla yukarıdan süzülür */
 #secim.acik #soru{animation:metinGir .3s ease-out both}
 #secim.acik #secenekler button{animation:kartGir .38s cubic-bezier(.2,.7,.3,1) both}
@@ -114,6 +118,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="ekran" id="ekran">
   <canvas id="yer" width="1280" height="720" class="gizli"></canvas>
   <p id="yukleniyor" role="status" hidden>Yükleniyor…</p>
+  <div class="kar" id="karAlani"></div>
   <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
   <div id="kaplamaBasla" class="kaplama acik">
     <div id="baslaUst">
@@ -339,6 +344,18 @@ try{
     el.play().then(()=>{el.classList.remove('gizli');yer.classList.add('gizli');aktif=el;}).catch(()=>{});
   });
 }catch{}
+
+// --- Kar yağışı (Noel teması): açılıştan oyun sonuna kadar hafifçe yağar ---
+const karAlani=$('karAlani');
+for(let i=0;i<16;i++){
+  const t=document.createElement('i');
+  t.style.left=(Math.random()*100)+'%';
+  const sure=4+Math.random()*6;
+  t.style.animationDuration=sure+'s';
+  t.style.animationDelay=(-Math.random()*sure)+'s';
+  t.style.width=t.style.height=(3+Math.random()*3)+'px';
+  karAlani.append(t);
+}
 }
 </script>
 </body>

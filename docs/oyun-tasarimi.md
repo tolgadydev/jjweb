@@ -40,7 +40,7 @@ gösterilmez; `kosul`u karşılanmayan şık, gerekçesiyle kilitli görünür.
 1. Sahne videosu oynar (tek klip, ~10 sn; `NO MUSIC`).
 2. Video **son karede durur**; üzerine **Alt Şerit** açılır: alttan yükselen koyu bantta soru +
    yatay şık kartları. Şık sayısı genelde **3**, en fazla **6**; her soruda aynı olmak zorunda
-   değil. Panel asla düz beyaz zemin değildir (stil kararı: `docs/arayuz-onerileri.html`).
+   değil. Panel asla düz beyaz zemin değildir (stil kararı: `docs/secim-ekrani-onizleme.html` — Noel teması).
 3. Oyuncu tıklar ya da **1–6** tuşlarına basar. Panelde geri sayım (`sure`) çalışır; süre dolunca
    `varsayilan` şık seçilir (varsayılan kilitliyse ilk açık şık).
 4. Seçimin `etki`sı duruma işlenir.

@@ -84,8 +84,8 @@ düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
   yeniden yüklenmeden başlatılıp görünür yapılır. `tut()` gereksizleri bırakır. Tıklama ile geçiş arasına bekleme ekleme.
 - Video yoksa ya da 20 sn içinde yüklenmezse `sure` kadar yer tutucu çizilir; graf videosuz denenebilir.
 - Seçimde önceki videonun son karesi ekranda kalır (`bekleme` varsa o döner).
-- Seçim şeridi **Alt Şerit** stilidir (alttan yükselen koyu bant + yatay kartlar; karar:
-  `docs/arayuz-onerileri.html`); 1–6 tuşları şık seçer.
+- Seçim şeridi **Alt Şerit / Noel** stilidir (alttan yükselen bant + şeffaf altın çerçeveli kartlar + kar yağışı; karar:
+  `docs/secim-ekrani-onizleme.html`); 1–6 tuşları şık seçer.
 - Kaynaklar ekranda gösterilmez; `etki` dahili durumu değiştirir, `kosul` kilitleri şık üstünde gerekçeyle görünür.
 - "Baştan oyna" kaynakları başa alır.
 - Müzik (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
