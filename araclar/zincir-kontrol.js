@@ -15,7 +15,7 @@ const H = window.HIKAYE, d = H.dugumler;
 let hata = 0, uyari = 0;
 const HATA = m => { console.log(`HATA  ${m}`); hata++; };
 const UYARI = m => { console.log(`uyarı ${m}`); uyari++; };
-const hedefler = n => n.tur === 'klip' ? [n.sonraki] : n.tur === 'secim' ? (n.secenekler || []).filter(s => !s.kilit).map(s => s.hedef) : [];
+const hedefler = n => n.tur === 'klip' ? [n.sonraki] : n.tur === 'secim' ? (n.secenekler || []).filter(s => !s.kilit).map(s => s.hedef) : n.tur === 'sans' ? (n.sans || []).map(s => s.hedef) : [];
 const KAYNAK = ['enerji', 'oksijen', 'zaman', 'parca'];
 const MAX_SECENEK = 6;                  // şıklar genelde 3; en fazla 6
 const SON_SINIRI = H.sonSayisi || 5;    // sonların üst sınırı
@@ -40,8 +40,8 @@ for (const [id, n] of Object.entries(d)) {
     if (!(e.an >= 0 && e.an < n.sure)) HATA(`${id} efekt ${i + 1}: an 0 ile ${n.sure} arasında olmalı`);
   });
   if (n.videoSesi !== undefined && !(n.videoSesi >= 0 && n.videoSesi <= 1)) HATA(`${id}: videoSesi 0 ile 1 arasında olmalı`);
-  if (!['klip', 'secim', 'son'].includes(n.tur)) HATA(`${id}: bilinmeyen tür "${n.tur}"`);
-  if (n.tur !== 'son' && !(n.sure > 0)) HATA(`${id}: sure yok`);
+  if (!['klip', 'secim', 'son', 'sans'].includes(n.tur)) HATA(`${id}: bilinmeyen tür "${n.tur}"`);
+  if (n.tur !== 'son' && n.tur !== 'sans' && !(n.sure > 0)) HATA(`${id}: sure yok`);
   if (n.tur === 'klip' && !n.video) HATA(`${id}: video yolu yok`);
   if (n.tur === 'secim') {
     if (n.secenekler?.[n.varsayilan] === undefined) HATA(`${id}: varsayilan geçerli bir seçenek değil`);
@@ -59,6 +59,12 @@ for (const [id, n] of Object.entries(d)) {
         else if (typeof v !== 'number' || v < 0) HATA(`${id} şık ${i + 1}: kosul.${k} geçersiz`);
       }
     });
+  }
+  if (n.tur === 'sans') {
+    if (!(n.sans || []).length) HATA(`${id}: sans listesi boş`);
+    const toplam = (n.sans || []).reduce((a, s) => a + (s.o || 0), 0);
+    if (Math.round(toplam) !== 100) UYARI(`${id}: sans olasilik toplami ${toplam} — 100 olmali`);
+    (n.sans || []).forEach((s, i) => { if (!s.hedef) HATA(`${id} sans ${i + 1}: hedef yok`); });
   }
   if (n.tur === 'son' && n.sonNo != null && (n.sonNo < 1 || n.sonNo > SON_SINIRI))
     UYARI(`${id}: sonNo 1..${SON_SINIRI} aralığında değil`);

@@ -103,6 +103,8 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 .buyukTus:hover{filter:brightness(1.08)}
 #sonSayac{font:700 clamp(15px,2.2vw,20px) Orbitron,system-ui;margin:0 0 6px;color:var(--acc)}
 #gizliSayac{font:600 13px ui-monospace,monospace;color:var(--mute);margin:0 0 16px}
+p#sonMetinEn{display:inline-block;background:rgba(0,0,0,.62);border-radius:8px;padding:5px 14px;
+  font:500 15px/1.4 system-ui,sans-serif;color:#fff;margin:0 0 14px}
 
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
@@ -140,6 +142,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="son" class="kaplama"><div>
     <h2 id="sonBaslik"></h2>
     <p id="sonMetin"></p>
+    <p id="sonMetinEn" hidden></p>
     <p id="sonSayac"></p>
     <p id="gizliSayac"></p>
     <button id="tekrar" class="buyukTus">Baştan oyna</button>
@@ -372,33 +375,30 @@ function sonuKaydet(id){
   try{localStorage.setItem(ANAHTAR,JSON.stringify([...ulasilan]));}catch{}
   return sonlar.filter(x=>ulasilan.has(x)).length;}
 
-// --- Gizli sahne: son ekranında gizli kelime yazılınca oynar; bulunduğu tarayıcıda saklanır ---
-const GIZLI_ANAHTAR='meow26-gizli',GIZLI_KOD='KOZMO';
-let gizliTampon='',gizliAcik=false;
+// --- Gizli son (imposter, SANS1'de %30): ulaşıldığında tarayıcıda saklanır; son ekranında 0/1–1/1 gösterilir ---
+const GIZLI_ANAHTAR='meow26-gizli';
 function gizliBulundu(){try{return localStorage.getItem(GIZLI_ANAHTAR)==='1';}catch{return false;}}
 function gizliKaydet(){try{localStorage.setItem(GIZLI_ANAHTAR,'1');}catch{}}
-async function gizliSahne(){
-  if(gizliAcik||!H.dugumler.GIZLI_KOZMO)return;
-  gizliAcik=true;
-  $('son').classList.remove('acik');
-  await klip({id:'GIZLI',...H.dugumler.GIZLI_KOZMO});
-  gizliKaydet();
-  $('gizliSayac').textContent='Gizli sahne: 1/1';
-  $('son').classList.add('acik');
-  gizliAcik=false;
-}
 
 async function oynat(id){
   while(true){
     const d={id,...H.dugumler[id]};yol.push(id);$('yol').textContent=yol.join(' → ');
     sesleriHazirla([d,...sonrakiDugumler(d)]);
     if(d.tur==='son'){
+      if(d.gizli)gizliKaydet();
       tut(ilkVideolar);muzikDegis(d.muzik);
-      $('sonBaslik').textContent='SON: '+d.baslik;
+      $('sonBaslik').textContent=d.gizli?d.baslik:'SON: '+d.baslik;
       $('sonMetin').textContent=d.metin;
+      $('sonMetinEn').textContent=d.metinEn||'';
+      $('sonMetinEn').hidden=!d.metinEn;
       $('sonSayac').textContent=`Ulaşılan sonlar: ${sonuKaydet(id)} / ${sonlar.length}`;
       $('gizliSayac').textContent=`Gizli sahne: ${gizliBulundu()?'1':'0'}/1`;
       $('son').classList.add('acik');$('tekrar').focus();return;
+    }
+    if(d.tur==='sans'){
+      const r=Math.random()*100;let acc=0,secilen=d.sans[d.sans.length-1];
+      for(const s of d.sans){acc+=s.o;if(r<acc){secilen=s;break;}}
+      return oynat(secilen.hedef);
     }
     if(d.tur==='klip'){await klip(d);id=d.sonraki;}
     else id=await secim(d);
@@ -422,16 +422,11 @@ $('tekrar').onclick=()=>{
 window.addEventListener('keydown',e=>{   // başlangıç ekranı: Enter ya da 1 = BAŞLA
   if(document.getElementById('kaplamaBasla')&&(e.key==='Enter'||e.key==='1')){e.preventDefault();$('basla').click();}
 });
-window.addEventListener('keydown',e=>{   // son ekranı: 1/Enter = baştan oyna; gizli kelime = gizli sahne
-  if(gizliAcik)return;
+window.addEventListener('keydown',e=>{   // son ekranı: 1/Enter = baştan oyna
   if($('son').classList.contains('acik')){
     if(e.key==='Enter'){e.preventDefault();$('tekrar').click();}
     else if(e.key==='1'){$('tekrar').click();}
-    else if(e.key.length===1){
-      gizliTampon=(gizliTampon+e.key.toUpperCase()).slice(-5);
-      if(gizliTampon===GIZLI_KOD){gizliTampon='';gizliSahne();}
-    }
-  } else gizliTampon='';
+  }
 });
 
 // --- Açılış müziği: yalnız açılış ekranında (opsiyonel oyun/muzik.mp3). Sahne müziği ayrıdır: muzikDegis ---

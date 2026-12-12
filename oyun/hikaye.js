@@ -70,6 +70,31 @@ window.HIKAYE = {
       { t: 5.9, d: 2.6, s: "or switch off the autopilot and calculate by hand." },
       { t: 8.6, d: 1.4, s: "What do we do?" },
     ],
+    'videolar/yonelim-dogru.mp4': [
+      { t: 0, d: 2, s: "We're saved!" },
+      { t: 2, d: 2, s: "All systems are working." },
+      { t: 4, d: 2.5, s: "When do you think we'll get home?" },
+    ],
+    'videolar/yonelim-dogru-son-sahne.mp4': [
+      { t: 0, d: 3.3, s: "Three hours — three solutions." },
+      { t: 3.3, d: 3.3, s: "We're making it for Christmas." },
+      { t: 6.6, d: 3.3, s: "And there it is — our home." },
+    ],
+    'videolar/kapanis.mp4': [
+      { t: 0, d: 5, s: "Woohoo! We made it home for Christmas!" },
+      { t: 5, d: 5, s: "Merry Christmas!" },
+    ],
+    'videolar/yonelim-manuel.mp4': [
+      { t: 0, d: 3.4, s: "I'm almost done with the calculations..." },
+      { t: 3.4, d: 1.3, s: "Change our course — now!" },
+      { t: 4.7, d: 2.1, s: "No — watch out for the cat!" },
+      { t: 6.8, d: 1.8, s: "Oh no, the system's broken!" },
+    ],
+    'videolar/yonelim-manuel-son-sahne.mp4': [
+      { t: 0, d: 6, s: "Ho-ho-ho! Santa! We'll be home by morning!" },
+      { t: 6, d: 4, s: "Ho-ho-ho!" },
+    ],
+    // imposter.mp4: replik yok — ifşa metni SON_IMPOSTER son ekranında (TR + EN).
   },
   dugumler: {
     S10: { tur: 'klip', baslik: 'Başlangıç', video: 'videolar/baslangic.mp4', sure: 10, sonraki: 'S20' },
@@ -129,11 +154,31 @@ window.HIKAYE = {
       ],
     },
     S31B: { tur: 'klip', baslik: 'Mavi kablo — motor düzeldi', video: 'videolar/mavi_kesme.mp4', sure: 10, sonraki: 'S41' },
-    S41: { tur: 'klip', baslik: 'Yönelim: sorun', video: 'videolar/yonelim-sorunu.mp4', sure: 10, sonraki: 'SON_YAKINDA' },
-    SON_YAKINDA: { tur: 'son', baslik: 'Devam ediyor…', metin: 'Yönelim sahnesinin son videoları yapılıyor — kara delik/Noel Baba ve dünya dönüşü burada eklenecek.' },
-    // Gizli sahne: graf'tan ERİŞİLMEZ; son ekranında "KOZMO" yazılınca oynatıcı özel olarak açar
-    // (oyun/index.html). Videosu: videolar/gizli-sahne.mp4 (yapılıyor). sonraki alanı hiç kullanılmaz,
-    // yalnız zincir-kontrol zorunluluğu için var.
-    GIZLI_KOZMO: { tur: 'klip', gizli: true, baslik: 'Gizli sahne', video: 'videolar/gizli-sahne.mp4', sure: 10, sonraki: 'S20' },
+    S41: { tur: 'klip', baslik: 'Yönelim: sorun', video: 'videolar/yonelim-sorunu.mp4', sure: 10, sonraki: 'C5' },
+    C5: {
+      tur: 'secim', soru: 'Yönelimi kurtarmanın son şansı. Ne yapalım?', sure: 10, varsayilan: 0,
+      secenekler: [
+        { metin: '🚀 İticileri tam güçte ters yöne ateşle', hedef: 'S42', etki: { zaman: -30 } },
+        { metin: '🧮 Otopilotu kapat, elle hesapla', hedef: 'S44', etki: { zaman: -30 } },
+      ],
+    },
+    S42: { tur: 'klip', baslik: 'İticiler ters yönde — kurtulduk', video: 'videolar/yonelim-dogru.mp4', sure: 10, sonraki: 'S43' },
+    S43: { tur: 'klip', baslik: 'Dünya yolunda', video: 'videolar/yonelim-dogru-son-sahne.mp4', sure: 10, sonraki: 'SANS1' },
+    SANS1: {
+      tur: 'sans',
+      // %70 kapanış (dünya dönüşü), %30 gizli son: imposter. Oynatıcı rastgele seçer.
+      sans: [
+        { o: 70, hedef: 'S45' },
+        { o: 30, hedef: 'S45B' },
+      ],
+    },
+    S45: { tur: 'klip', baslik: 'Kapanış', video: 'videolar/kapanis.mp4', sure: 10, sonraki: 'SON_DUNYA' },
+    S45B: { tur: 'klip', baslik: 'Gizli son: imposter', video: 'videolar/imposter.mp4', sure: 10, sonraki: 'SON_IMPOSTER' },
+    SON_DUNYA: { tur: 'son', sonNo: 3, baslik: "Dünya'ya dönüş başarılı", metin: 'İticiler tam gücüyle ters yöne itti ve MEOW-26 kara deliğin çekiminden sıyrıldı. Sabahın ilk ışığında Dünya görünürken herkes yerine oturdu: Noel sabahı, tam vaktinde. Kozmo mağrur bir kuyruk salladı.' },
+    S44: { tur: 'klip', baslik: 'Otopilot kapalı — manuel kontrol', video: 'videolar/yonelim-manuel.mp4', sure: 10, sonraki: 'S46' },
+    S46: { tur: 'klip', baslik: 'Manuel kontrol yetmedi', video: 'videolar/yonelim-manuel-son-sahne.mp4', sure: 10, sonraki: 'SON_KARA' },
+    SON_KARA: { tur: 'son', sonNo: 4, baslik: 'Kara delik… Noel Baba kurtardı!', metin: 'Elle hesap yetmedi; MEOW-26 kara deliğe çekildi. "Bitti" derken gökten bir kızak süzüldü: Noel Baba! "Hop hop, böyle de sevilir!" Ekip Noeli kızakta, Dünya yolunda kutladı.' },
+    // Gizli son (%30 ihtimalle SANS1'den): ulaşıldığında sayaç 1/1 olur. sonNo'suz — son sayacına dahil değil.
+    SON_IMPOSTER: { tur: 'son', gizli: true, baslik: 'Kozmo was an impostor', metin: 'Tüm sorunları şeytani kedi Kozmo çıkarıyordu!', metinEn: 'The evil cat Kozmo was behind every malfunction!' },
   },
 };
