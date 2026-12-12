@@ -165,7 +165,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <p id="sonSayac"></p>
     <p id="gizliSayac"></p>
     <button id="tekrar" class="buyukTus">Baştan oyna</button>
-    <button id="akisTus" class="ikincilTus">🗺 Akışı gör (A)</button>
   </div></div>
   <div id="akis" class="kaplama"><div>
     <h2>AKIŞ</h2>
@@ -523,10 +522,8 @@ window.addEventListener('keydown',e=>{   // akış ekranı: ↑/↓ gez, Enter o
   else return;
   akisSecili=akisButonAdim[pos];akisSeciliCiz();
 });
-window.addEventListener('keydown',e=>{   // A: oyun sonu ekranında akışı aç/kapat
-  if(!$('son').classList.contains('acik'))return;
-  if(e.key.toLowerCase()==='a')$('akis').classList.contains('acik')?akisKapat():akisAc();
-});
+// AKIŞ: mantık kodda duruyor (akisAc/akisCiz/akiseDon) — düzeltilince buton + A tuşu geri eklenir.
+// Şimdilik giriş noktası kapalı: buton kaldırıldı, A tuşu dinlenmiyor.
 
 // --- Sunum hilesi: I tuşuna 5 kez — SANS1'de gizli son (imposter) garantilenir ---
 let iSayisi=0,iZamanlayici=null;
