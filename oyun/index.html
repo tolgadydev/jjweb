@@ -54,13 +54,21 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 .uyari{margin-left:auto;color:var(--amber);font-size:12px;white-space:nowrap}
 #sayac{height:4px;background:var(--acc);margin-top:10px;border-radius:2px;transition:width .2s linear}
 
-/* Başlangıç ve son kaplamaları. Küçük ekranlarda içerik taşıyorsa kaydırılır (kırpılmaz). */
+/* Başlangıç ve son kaplamaları. Hafif karartma yeter: video arkada NET görünür.
+   Küçük ekranlarda içerik taşıyorsa kaydırılır (kırpılmaz). */
 .kaplama{position:absolute;inset:0;z-index:4;display:none;overflow:auto;padding:24px;
-  background:rgba(4,7,16,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  -webkit-backdrop-filter:none;backdrop-filter:none}
 .kaplama.acik{display:grid}
-.kaplama>div{margin:auto;text-align:center;max-width:640px}
-.kaplama h2{font:800 clamp(22px,4vw,40px)/1.15 Orbitron,system-ui;margin:0 0 10px}
-.kaplama p{max-width:640px;margin:0 0 14px;color:var(--mute)}
+#kaplamaBasla{background:rgba(4,7,16,.1)}
+#son{background:rgba(4,7,16,.72)}
+#son>div{margin:auto;text-align:center;max-width:640px}
+.kaplama h2{font:800 clamp(22px,4vw,40px)/1.15 Orbitron,system-ui;margin:0 0 10px;text-shadow:0 2px 14px #000}
+.kaplama p{max-width:640px;margin:0 0 14px;color:var(--mute);text-shadow:0 1px 10px #000}
+#kaplamaBasla p{color:#cfd5ef}
+/* Başlangıç düzeni: başlık+açıklama üstte, BAŞLA altta; hepsi yatay ortalanmış */
+#kaplamaBasla.acik{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 24px}
+#kaplamaBasla>div{text-align:center}
+#kaplamaBasla .altNot{font-size:13px;margin:10px 0 0}
 .buyukTus{min-height:52px;padding:0 28px;font:800 18px Orbitron,system-ui;background:var(--acc);
   color:var(--acc-olculu);border:0;border-radius:10px;cursor:pointer}
 .buyukTus:hover{filter:brightness(1.08)}
@@ -90,12 +98,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <p id="yukleniyor" role="status" hidden>Yükleniyor…</p>
   <div id="hud"></div>
   <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
-  <div id="kaplamaBasla" class="kaplama acik"><div>
-    <h2 id="baslaBaslik"></h2>
-    <p id="baslaTanim"></p>
-    <button id="basla" class="buyukTus">BAŞLA</button>
-    <p style="font-size:13px;margin-top:10px">Şık seçimi: tıkla ya da 1–6 tuşları</p>
-  </div></div>
+  <div id="kaplamaBasla" class="kaplama acik">
+    <div id="baslaUst">
+      <h2 id="baslaBaslik"></h2>
+      <p id="baslaTanim"></p>
+    </div>
+    <div id="baslaAlt">
+      <button id="basla" class="buyukTus">BAŞLA</button>
+      <p class="altNot">Şık seçimi: tıkla ya da 1–6 tuşları</p>
+    </div>
+  </div>
   <div id="son" class="kaplama"><div>
     <h2 id="sonBaslik"></h2>
     <p id="sonMetin"></p>
@@ -136,6 +148,7 @@ for(const k of Object.keys(KAYNAK)){
 }
 const etiket=document.createElement('span');etiket.className='pil etiket';etiket.id='sahneEtiketi';
 $('hud').prepend(etiket);
+$('hud').classList.add('gizli');   // başlangıç ekranında kaynak HUD'ı görünmez; BAŞLA'da gelir
 const zamanYaz=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
 function hudGuncelle(){for(const k in hudDeger)hudDeger[k].textContent=k==='zaman'?zamanYaz(durum[k]):Math.round(durum[k]);}
 function hudFirla(k){const p=hudDeger[k].parentElement;p.classList.remove('firla');void p.offsetWidth;p.classList.add('firla');}
@@ -284,7 +297,13 @@ async function oynat(id){
   }}
 
 $('atla').onclick=()=>atla();
-$('basla').onclick=()=>{$('kaplamaBasla').remove();oynat(H.baslangic);};
+$('basla').onclick=()=>{
+  $('hud').classList.remove('gizli');
+  $('kaplamaBasla').remove();
+  const a=havuz.get('videolar/acilis.mp4');   // açılış videosu görevini bitirdi
+  if(a){a.el.pause();a.el.classList.add('gizli');if(a.el===aktif)aktif=null;}
+  oynat(H.baslangic);
+};
 $('tekrar').onclick=()=>{
   $('son').classList.remove('acik');
   Object.assign(durum,BASLANGIC);hudGuncelle();   // kaynaklar da başa döner
@@ -299,6 +318,21 @@ try{
   },{once:true});
   m.addEventListener('error',()=>$('muzik').hidden=true,{once:true});
   m.load();
+}catch{}
+
+// --- Açılış ekranı videosu (opsiyonel oyun/videolar/acilis.mp4): BAŞLA arkasında döner ---
+try{
+  const ACILIS='videolar/acilis.mp4';
+  hazirla(ACILIS);
+  havuz.get(ACILIS).hazir.then(ok=>{
+    if(!ok)return;
+    const el=havuz.get(ACILIS).el;
+    el.loop=true;el.volume=.5;
+    const gorunurYap=()=>{el.classList.remove('gizli');yer.classList.add('gizli');aktif=el;};
+    el.play().then(gorunurYap).catch(()=>{   // jest öncesi sesli oynatma engellenebilir → sessiz dene
+      el.muted=true;el.play().then(gorunurYap).catch(()=>{});
+    });
+  });
 }catch{}
 
 hudGuncelle();

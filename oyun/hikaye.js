@@ -7,7 +7,7 @@
 // Akış şu an yer tutucu sorularla oynanır; sahne dosyaları yazıldıkça sorular/şıklar zenginleşir.
 window.HIKAYE = {
   baslik: "KIZAK-1: Noel'e Dönüş",
-  tanim: "24 Aralık 2026 gece. Aurora-26 istasyonunun üç kritik sistemi çöktü ve istasyon bir kara deliğe doğru sürükleniyor. Ekibin dönüş aracı KIZAK-1 — motorları öldü. 6 saatin var: kaynakları doğru harcayıp ekibi Noel sabahı Dünya'ya ulaştır.",
+  tanim: "24 Aralık 2026 gece, Aurora-26 istasyonu. Ekibin Noel sabahı Dünya'ya yetişmesi için tek şansı: KIZAK-1. Geri sayım başladı — 6 saat.",
   baslangic: 'S10',
   durum: { enerji: 60, oksijen: 100, zaman: 360, parca: 3 },
   sonSayisi: 5,
