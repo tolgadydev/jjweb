@@ -1,61 +1,46 @@
-// Hikâye grafiği — oynatıcının (oyun/index.html) okuduğu tek veri kaynağı.
-// Şema ve "sahne/soru ekleme" adımları: docs/oyun-tasarimi.md
-// Kare kimlikleri (giris/cikis/kare) video üretimi içindir (docs/sahne-gecisleri.md);
-// videosu henüz üretilmemiş sahnelerde boş bırakılabilir.
+// Hikâye grafiği (docs/oyun-tasarimi.md). Alanlar: CLAUDE.md «Düğüm türleri».
+// Video dosyası yoksa oynatıcı yer tutucu kart gösterir.
+// durum: oyuncunun yönettiği kaynaklar (hackathon senaryosu); zaman dakika cinsinden kalan süre.
+// sonSayisi: sonların ÜST SINIRI (en fazla 5). Hepsi yazılmamış olabilir (boş kalabilir);
+// oynatıcı ekranda gerçek son sayısını gösterir.
 //
-// NOT: Aşağıdaki graf, mekaniği gösteren ÖRNEK grafdır. Gerçek sorular/şıklar
-// ekip sağladıkça bu düğümlerin yerine yazılır.
+// Akış şu an yer tutucu sorularla oynanır; sahne dosyaları yazıldıkça sorular/şıklar zenginleşir.
 window.HIKAYE = {
   baslik: "KIZAK-1: Noel'e Dönüş",
-  tanim: "24 Aralık 2026 gece. Aurora-26 istasyonunun üç kritik sistemi çöktü ve istasyon bir kara deliğe doğru sürükleniyor. 6 saatin var: enerjiyi, oksijeni, zamanı ve yedek parçaları doğru harcayıp ekibi KIZAK-1 ile Noel sabahı Dünya'ya ulaştır.",
-  baslangic: 'S01',
-  // Oyuncunun yönettiği kaynaklar (hackathon senaryosu). zaman = dakika cinsinden kalan süre.
+  tanim: "24 Aralık 2026 gece. Aurora-26 istasyonunun üç kritik sistemi çöktü ve istasyon bir kara deliğe doğru sürükleniyor. Ekibin dönüş aracı KIZAK-1 — motorları öldü. 6 saatin var: kaynakları doğru harcayıp ekibi Noel sabahı Dünya'ya ulaştır.",
+  baslangic: 'S10',
   durum: { enerji: 60, oksijen: 100, zaman: 360, parca: 3 },
-  // Oyundaki toplam son sayısı (plan: 5 — docs/oyun-tasarimi.md "Sonlar").
   sonSayisi: 5,
   dugumler: {
-    // --- Açılış ---
-    S01: {
-      tur: 'klip', video: 'videolar/K01.mp4',
-      baslik: 'Alarm: Aurora-26', sonraki: 'C01',
-    },
-    C01: {
-      tur: 'secim',
-      soru: 'Üç kritik sistem aynı anda çöktü: güç, yaşam destek, yönelim. Hangi panelden başlıyoruz?',
-      sure: 15, varsayilan: 0,
+    S10: { tur: 'klip', baslik: 'Açılış: kara delik, motorlar bozuk', video: 'videolar/S10.mp4', sure: 10, sonraki: 'C1' },
+    C1: {
+      tur: 'secim', soru: 'Motor öldü. Ne yapalım?', sure: 10, varsayilan: 0,
       secenekler: [
-        { metin: '⚡ Güç dağıtım paneline git', hedef: 'S02', etki: { zaman: -20 } },
-        { metin: '🫁 Yaşam destek filtresini kontrol et', hedef: 'S03', etki: { zaman: -15 } },
-        { metin: '🛰 Yönelim konsolunu baştan aç', hedef: 'S04', etki: { zaman: -10 } },
+        { metin: "Kozmo'yu kullan", hedef: 'S20', etki: { zaman: -10, oksijen: -5 } },
+        { metin: 'Ece tamir etsin', hedef: 'S21', kosul: { parca: 1 }, etki: { parca: -1, zaman: -20 } },
       ],
     },
-    S02: { tur: 'klip', video: 'videolar/K02.mp4', baslik: 'Güç dağıtım: kısa devre', sonraki: 'C02' },
-    S03: { tur: 'klip', video: 'videolar/K03.mp4', baslik: 'Yaşam destek: tıkalı filtre', sonraki: 'C02' },
-    S04: { tur: 'klip', video: 'videolar/K04.mp4', baslik: 'Yönelim: jiroskop kayması', sonraki: 'C02' },
-    C02: {
-      tur: 'secim',
-      soru: 'Panellerin yarısı yeşile döndü. KIZAK-1 kalkışa hazırlanırken bir yedek parça harcamaya değer mi?',
-      sure: 15, varsayilan: 1,
+    S20: { tur: 'klip', baslik: 'Turbo Kedi: tost, gökkuşağı, Dünya', video: 'videolar/S20.mp4', sure: 10, sonraki: 'C2' },
+    S21: { tur: 'klip', baslik: 'Tamir: motor patlar', video: 'videolar/S21.mp4', sure: 10, sonraki: 'C3' },
+    C3: {
+      tur: 'secim', soru: 'Motor patladı! Şimdi ne yapalım?', sure: 10, varsayilan: 0,
       secenekler: [
-        { metin: '🔧 Yedek röleyi ana hatta tak', kosul: { parca: 1 }, etki: { parca: -1, enerji: 25, zaman: -40 }, hedef: 'S05' },
-        { metin: '⚙️ Panelleri elle kalibre et — parça harcamadan', etki: { enerji: 10, oksijen: -5, zaman: -60 }, hedef: 'S05' },
-        { metin: '🌙 İstasyonu güçsüz kipte bırak, enerjiyi kalkışa sakla', etki: { enerji: -10, zaman: -15 }, hedef: 'S05' },
+        { metin: "Kozmo'yu çağır", hedef: 'S20', etki: { zaman: -15 } },
+        { metin: 'Kaçış kapsülüne bin', hedef: 'S22', etki: { zaman: -10 } },
       ],
     },
-    S05: { tur: 'klip', video: 'videolar/K05.mp4', baslik: 'KIZAK-1 kenetlendi', sonraki: 'C03' },
-    C03: {
-      tur: 'secim',
-      soru: 'Kara deliğin çekimi güçleniyor. Kalkış riskini şimdi alıyor musun?',
-      sure: 12, varsayilan: 0,
+    S22: { tur: 'klip', baslik: 'Kaçış kapsülü', video: 'videolar/S22.mp4', sure: 10, sonraki: 'SC' },
+    C2: {
+      tur: 'secim', soru: "Dünya'ya nasıl ineriz?", sure: 10, varsayilan: 0,
       secenekler: [
-        { metin: "🚀 Hemen kalkış — Noel sabahı Dünya'dayız", etki: { zaman: -30 }, hedef: 'SON1' },
-        { metin: '🧪 Önce bir tur daha sistem kontrolü', etki: { zaman: -60 }, hedef: 'SON2' },
-        { metin: '🏠 İstasyonda sabahlamayı deneyin', hedef: 'SON3' },
+        { metin: 'Kozmo yönetsin', hedef: 'S30', etki: { zaman: -10 } },
+        { metin: 'Deniz yönetsin', hedef: 'S31', etki: { zaman: -15, oksijen: -10 } },
       ],
     },
-    // --- Sonlar (demo: 3 tanesi örneklendi; plan 5 son — docs/oyun-tasarimi.md) ---
-    SON1: { tur: 'son', sonNo: 1, video: 'videolar/K91.mp4', baslik: "Noel'e Yetiştiler", metin: 'KIZAK-1 tam güçle fırladı. Noel sabahı, ekip ailelerine kavuştu — Kozmo turbo moduna gerek kalmadı. Bu kez.' },
-    SON2: { tur: 'son', sonNo: 2, video: 'videolar/K92.mp4', baslik: 'Buruk Varış', metin: 'Kontroller hayat kurtardı ama zaman yetmedi. Dünya’ya Noel’den bir gün sonra döndüler; pasta bitmiş, ışıklar sönmüştü. Birlikte güldüler — en azından hepsi buradaydı.' },
-    SON3: { tur: 'son', sonNo: 3, video: 'videolar/K93.mp4', baslik: "Aurora-26'da Noel", metin: 'Kalkışı ertelediler. İstasyonda sabaha karşı küçük bir Noel kutladılar: kutuyu Kozmo açtı. Kızak yarın denenecek — bu son değil, ertelenmiş bir umut.' },
+    S30: { tur: 'klip', baslik: 'Bacadan iniş', video: 'videolar/S30.mp4', sure: 10, sonraki: 'SA' },
+    S31: { tur: 'klip', baslik: "Kuzey Kutbu'na çakılma", video: 'videolar/S31.mp4', sure: 10, sonraki: 'SB' },
+    SA: { tur: 'son', sonNo: 1, baslik: "Kozmo'nun Noeli", metin: 'Ekip bacadan indi ve Noel sabahına yetişti.' },
+    SB: { tur: 'son', sonNo: 2, baslik: 'Kutupta Noel', metin: "Ekip Kuzey Kutbu'na çakıldı ama Noel'i birlikte kutluyor." },
+    SC: { tur: 'son', sonNo: 3, baslik: 'Kapsülde Noel', metin: "KIZAK-1 kara deliğe sürüklendi. Ekip kurtuldu ama Noel'i kapsülde, yolda karşılıyor." },
   },
 };
