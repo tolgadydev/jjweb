@@ -32,3 +32,4 @@ Her dosya için bir satır; yarışma kuralı gereği lisanssız ses eklenmez.
 |---|---|---|
 | `muzik.mp3` (açılış) | Dosya etiketi: "Jingle Bells", USAF Band of Mid America | Etikette "Free"; indirildiği adres eklenecek |
 | `sesler/portal.mp3` (S24) | Ekipten gelen WhatsApp ses kaydı, 20. saniyeden sonrası | Ekip kullanım izni olduğunu bildirdi (12.12.2026); izin veren ve kaynak eklenecek |
+| `sesler/nyan-cat.mp3` (S33) | Dosya etiketi: "Nyan Cat! [Official]", NyanCat, YouTube `2yJgwwDcgV8` | Ekip kullanım izni olduğunu bildirdi (12.12.2026); izin veren eklenecek |

@@ -51,7 +51,8 @@ window.HIKAYE = {
       efektler: [{ ses: 'sesler/portal.mp3', an: 0, seviye: 0.35 }] },   // portal 1,0. sn'de açılır; ses 1 sn önce girer, son ekranında biter
     SON_RICK: { tur: 'son', sonNo: 5, baslik: 'Rick and Morty', metin: 'Basınç kontrolsüz büyüdü ve kabin bir portala dönüştü. Rick ile Morty gemiye düştü: "Bizi takip etme!" — ve MEOW-26 boyutlar arasında kayboldu. Noel bu kez başka bir evrende kutuluyor.' },
     S32: { tur: 'klip', baslik: 'Kırmızı kablo', video: 'videolar/kirmizi-kesme.mp4', sure: 10, sonraki: 'S33' },
-    S33: { tur: 'klip', baslik: 'Turbo Kedi', video: 'videolar/nyan-cat.mp4', sure: 10, sonraki: 'SON_KEDI' },
+    S33: { tur: 'klip', baslik: 'Turbo Kedi', video: 'videolar/nyan-cat.mp4', sure: 10, sonraki: 'SON_KEDI',
+      efektler: [{ ses: 'sesler/nyan-cat.mp3', an: 5, seviye: 0.4 }] },   // son ekranında da sürer, "Baştan oyna" ile kısılır
     SON_KEDI: { tur: 'son', sonNo: 2, baslik: "Kozmo'nun Noeli", metin: "Motor patladı ama Kozmo turbo moda geçti. Ekip gökkuşağının peşinde Dünya'ya ulaştı." },
     S21B: { tur: 'klip', baslik: 'Yaşam ünitesi: arıza', video: 'videolar/yasam_ariza.mp4', sure: 10, sonraki: 'C4B' },
     C4B: {
