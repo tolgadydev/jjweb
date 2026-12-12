@@ -116,7 +116,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button id="tekrar" class="buyukTus">Baştan oyna</button>
   </div></div>
 </div>
-<div class="alt"><button id="muzik" hidden>🎵 Müzik</button></div>
+<div class="alt"><button id="muzik" hidden>🎵 Müzik: kapalı</button></div>
 <div class="alt" id="debug" hidden>
   <button id="atla">Videoyu atla</button>
   <span>Yol: <span id="yol">-</span></span>
@@ -298,6 +298,7 @@ async function oynat(id){
 
 $('atla').onclick=()=>atla();
 $('basla').onclick=()=>{
+  muzigiBitir();
   $('hud').classList.remove('gizli');
   $('kaplamaBasla').remove();
   const a=havuz.get('videolar/acilis.mp4');   // açılış videosu görevini bitirdi
@@ -309,16 +310,24 @@ $('tekrar').onclick=()=>{
   Object.assign(durum,BASLANGIC);hudGuncelle();   // kaynaklar da başa döner
   yol=[];oynat(H.baslangic);};
 
-// --- Müzik: oyunun tek ses katmanı (opsiyonel oyun/muzik.mp3) ---
-try{
-  const m=new Audio('muzik.mp3');m.loop=true;m.volume=.35;
-  m.addEventListener('canplaythrough',()=>{
-    const b=$('muzik');b.hidden=false;
-    b.onclick=()=>{if(m.paused){m.play();b.textContent='🎵 Müzik: açık';}else{m.pause();b.textContent='🎵 Müzik: kapalı';}};
-  },{once:true});
-  m.addEventListener('error',()=>$('muzik').hidden=true,{once:true});
-  m.load();
-}catch{}
+// --- Müzik: yalnız açılış ekranında (opsiyonel oyun/muzik.mp3). Sahnelerde videoların kendi sesi duyulur ---
+const muzik=new Audio('muzik.mp3');muzik.loop=true;muzik.volume=.35;
+const muzikCal=()=>muzik.play().catch(()=>{});   // dosya yoksa ya da tarayıcı engellerse sessiz devam
+muzik.onplay=()=>$('muzik').textContent='🎵 Müzik: açık';
+muzik.onpause=()=>$('muzik').textContent='🎵 Müzik: kapalı';
+muzik.oncanplay=()=>$('muzik').hidden=false;
+muzik.onerror=()=>$('muzik').hidden=true;
+$('muzik').onclick=()=>muzik.paused?muzikCal():muzik.pause();
+// Tarayıcı tıklamadan önce sesi engelleyebilir: hemen dene, olmazsa ilk tıklama/tuşta başlat.
+const ilkJest=e=>{
+  if(e.target.closest?.('button'))return;   // BAŞLA müziği bitirir, müzik düğmesi kendisi yönetir
+  jestiBirak();if(muzik.paused)muzikCal();};
+const jestiBirak=()=>{for(const t of ['click','keydown'])document.removeEventListener(t,ilkJest);};
+for(const t of ['click','keydown'])document.addEventListener(t,ilkJest);
+muzik.addEventListener('play',jestiBirak,{once:true});
+function muzigiBitir(){
+  jestiBirak();muzik.oncanplay=null;muzik.pause();muzik.removeAttribute('src');$('muzik').hidden=true;}
+muzikCal();
 
 // --- Açılış ekranı videosu (opsiyonel oyun/videolar/acilis.mp4): BAŞLA arkasında döner ---
 try{
@@ -327,11 +336,8 @@ try{
   havuz.get(ACILIS).hazir.then(ok=>{
     if(!ok)return;
     const el=havuz.get(ACILIS).el;
-    el.loop=true;el.volume=.5;
-    const gorunurYap=()=>{el.classList.remove('gizli');yer.classList.add('gizli');aktif=el;};
-    el.play().then(gorunurYap).catch(()=>{   // jest öncesi sesli oynatma engellenebilir → sessiz dene
-      el.muted=true;el.play().then(gorunurYap).catch(()=>{});
-    });
+    el.loop=true;el.muted=true;   // açılışta yalnız muzik.mp3 duyulur
+    el.play().then(()=>{el.classList.remove('gizli');yer.classList.add('gizli');aktif=el;}).catch(()=>{});
   });
 }catch{}
 

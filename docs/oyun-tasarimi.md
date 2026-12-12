@@ -123,9 +123,9 @@ flowchart TD
   tarayıcı API'si kullanmamalı.
 - Arayüz dili Türkçe; seçim şeridi Alt Şerit stili (koyu cam; `docs/arayuz-onerileri.html`'de
   4 stil karşılaştırıldı, bu seçildi). Klavye: 1–6 şık seçimi.
-- Müzik oyunun tek ses katmanıdır: opsiyonel `oyun/muzik.mp3` (varsa sağ altta düğme çıkar);
-  videolar sessiz üretilir (`NO MUSIC`).
+- Müzik yalnız açılış ekranında çalar: opsiyonel `oyun/muzik.mp3` (varsa altta düğme çıkar);
+  videolar müziksiz üretilir (`NO MUSIC`), efekt ve replikleri kalır.
 - Ulaşılan sonlar `localStorage`'da tutulur (`kizak1-sonlar`); depolama kapalıysa yalnız
   oturum içinde sayılır.
-- MP4 (H.264), 1280×720, sahne başına tek 10 sn video. Yarışma kontrol listesi:
+- MP4 (H.264), sahne başına tek 10 sn video, 1280×720 (yalnız `acilis.mp4` 1920×1080). Yarışma kontrol listesi:
   `docs/yarisma.md` (en az 3 son, 3 seçim noktası — biz 3 seçim + 3 son yazılı, üst sınır 5).

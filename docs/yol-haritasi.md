@@ -10,7 +10,7 @@ videonun yerinde oynatıcı yer tutucu kart gösterir.
 - [ ] **3. Yayın:** GitHub Pages ya da Netlify. Erken yayınla, gerçek adreste dene.
 - [ ] **4. Videoları bağla:** gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
 - [x] **5. Arayüz:** başlangıç/son ekranı, Alt Şerit seçim şeridi, kaynak HUD'ı, mobil görünüm, ulaşılan sonlar sayacı.
-- [ ] **6. Müzik:** özgün ya da lisanslı tek parça. (Ses aç/kapat düğmesi hazır: `oyun/muzik.mp3` konulunca çıkar.)
+- [ ] **6. Müzik:** yalnız açılış ekranında çalar (hazır). `oyun/muzik.mp3` lisans kaynağı not edilecek.
 - [ ] **7. Son test:** tüm sonlar, telefon, yarışma salonunun ağı; jüri için 60 sn ekran kaydı.
 
 Süre daralırsa 5 ve 6 küçültülür; 2, 3, 4 ve 7 atlanmaz.
@@ -20,7 +20,7 @@ Süre daralırsa 5 ve 6 küçültülür; 2, 3, 4 ve 7 atlanmaz.
 | Konu | Kural |
 |---|---|
 | Yer ve ad | `oyun/videolar/S10.mp4` (büyük S, küçük `.mp4`; yayında harf farkı dosyayı bulunamaz yapar) |
-| Biçim | MP4, H.264, 1280×720, 10 sn |
+| Biçim | MP4, H.264, 10 sn, **1280×720**. Tek istisna açılış ekranı videosu `acilis.mp4`: 1920×1080 |
 | Hızlı açılış | «Fast start» (moov başta): `ffmpeg -i ham.mp4 -c copy -movflags +faststart S10.mp4` |
 | İlk an | Siyah kare ya da karartmayla açılmasın; yoksa geçiş gecikmiş gibi görünür |
 | Ses | Efekt ve replik var, **müzik yok** |

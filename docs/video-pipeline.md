@@ -41,7 +41,7 @@ birbirini besler.
 
 - **Model:** Veo 3.1 (Gemini API'de `veo-3.1-generate-preview`, hızlı sürümü `veo-3.1-fast-generate-preview`).
 - **Süre:** bizim kullandığımız araçta tek üretim **10 sn**. Sahneler ≤ 10 sn'lik kliplere bölünür.
-- **Çözünürlük / oran:** 720p ya da 1080p, 16:9.
+- **Çözünürlük / oran:** 16:9; sahneler 720p, yalnız açılış ekranı videosu (`acilis.mp4`) 1080p.
 - **İlk kare (image-to-video):** kare zincirinin temeli.
 - **İlk + son kare:** hub karesi, bekleme döngüsü (ilk = son) ve birleşme karesi için.
 - **Referans görseller (en fazla 3):** ref 1 = ekip görseli (5 karakter tek görselde),
