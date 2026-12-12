@@ -1,0 +1,7 @@
+# Cloudflare Workers (static assets) yapılandırması — git push → otomatik deploy.
+# Site oyun/ klasöründe; index.html kökte servis edilir (oyun/index.html → /).
+name = "jjweb"
+compatibility_date = "2026-12-12"
+
+[assets]
+directory = "./oyun"
