@@ -1,0 +1,27 @@
+{
+	"folders": [
+		{
+			"name": "jjweb — KIZAK-1",
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.encoding": "utf8",
+		"files.eol": "\n",
+		"files.insertFinalNewline": true,
+		"files.trimTrailingWhitespace": true,
+		"editor.tabSize": 2,
+		"[markdown]": {
+			"files.trimTrailingWhitespace": false,
+			"editor.wordWrap": "on"
+		},
+		"search.exclude": {
+			"**/referans/**": true
+		}
+	},
+	"extensions": {
+		"recommendations": [
+			"ritwickdey.liveserver"
+		]
+	}
+}

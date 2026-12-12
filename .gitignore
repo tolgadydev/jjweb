@@ -1,0 +1,18 @@
+# Gizli anahtarlar
+.env
+*.key
+
+# Python / Node
+__pycache__/
+node_modules/
+
+# Ham Veo çıktıları ve denemeler (yalnız seçilen klipler oyun/videolar'a girer)
+ham/
+*.tmp.mp4
+
+# İşletim sistemi
+Thumbs.db
+.DS_Store
+
+# Yalnız ilham görselleri (telifli olabilir, yayınlanmaz)
+referans/
