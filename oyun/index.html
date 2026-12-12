@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KIZAK-1: Noel'e Dönüş</title>
+<title>MEOW-26: Noel'e Dönüş</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
 /* Tema: koyu cam paneller (düz beyaz zemin yok). Renkleri buradan değiştir. */
@@ -149,7 +149,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 {
 const H=window.HIKAYE,$=id=>document.getElementById(id);
-$('hBaslik').textContent=H.baslik||"KIZAK-1: Noel'e Dönüş";
+$('hBaslik').textContent=H.baslik||"MEOW-26: Noel'e Dönüş";
 $('baslaBaslik').textContent=H.baslik||'';
 $('baslaTanim').textContent=H.tanim||'';
 const yer=$('yer'),g=yer.getContext('2d');
@@ -281,7 +281,7 @@ const ilkVideolar=[H.dugumler[H.baslangic].video].filter(Boolean);
 tut(ilkVideolar);
 
 // Ulaşılan sonlar tarayıcıda saklanır; aynı son bir kez sayılır. Toplam, graftaki son sayısıdır.
-const sonlar=Object.keys(H.dugumler).filter(id=>{const n=H.dugumler[id];return n.tur==='son'&&n.sonNo;}),ANAHTAR='kizak1-sonlar';
+const sonlar=Object.keys(H.dugumler).filter(id=>{const n=H.dugumler[id];return n.tur==='son'&&n.sonNo;}),ANAHTAR='meow26-sonlar';
 let ulasilan=new Set();
 try{ulasilan=new Set(JSON.parse(localStorage.getItem(ANAHTAR))||[]);}catch{}   // depolama kapalıysa yalnız bu oturumda sayar
 function sonuKaydet(id){
@@ -290,7 +290,7 @@ function sonuKaydet(id){
   return sonlar.filter(x=>ulasilan.has(x)).length;}
 
 // --- Gizli sahne: son ekranında gizli kelime yazılınca oynar; bulunduğu tarayıcıda saklanır ---
-const GIZLI_ANAHTAR='kizak1-gizli',GIZLI_KOD='KOZMO';
+const GIZLI_ANAHTAR='meow26-gizli',GIZLI_KOD='KOZMO';
 let gizliTampon='',gizliAcik=false;
 function gizliBulundu(){try{return localStorage.getItem(GIZLI_ANAHTAR)==='1';}catch{return false;}}
 function gizliKaydet(){try{localStorage.setItem(GIZLI_ANAHTAR,'1');}catch{}}

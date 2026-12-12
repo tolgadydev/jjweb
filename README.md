@@ -1,4 +1,4 @@
-# KIZAK-1: Noel'e Dönüş
+# MEOW-26: Noel'e Dönüş
 
 **Jingle Web Jam 2026** (GDG on Campus TED Üniversitesi, 12 Aralık 2026) için seçimli,
 video ara sahneli web oyunu. Dört astronot ve gemi kedisi Kozmo, Noel sabahından önce

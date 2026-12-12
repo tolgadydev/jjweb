@@ -5,8 +5,8 @@
 // oynatıcı ekranda gerçek son sayısını gösterir.
 // kilit: henüz videosu olmayan şık; hedef yazılmaz, oynatıcı gerekçesiyle kilitli gösterir.
 window.HIKAYE = {
-  baslik: "KIZAK-1: Noel'e Dönüş",
-  tanim: "24 Aralık 2026 gece, Aurora-26 istasyonu. Ekibin Noel sabahı Dünya'ya yetişmesi için tek şansı: KIZAK-1. Geri sayım başladı — 6 saat.",
+  baslik: "MEOW-26: Noel'e Dönüş",
+  tanim: "24 Aralık 2026 gece, Aurora-26 istasyonu. Ekibin Noel sabahı Dünya'ya yetişmesi için tek şansı: MEOW-26. Geri sayım başladı — 6 saat.",
   baslangic: 'S10',
   durum: { enerji: 60, oksijen: 100, zaman: 360, parca: 3 },
   sonSayisi: 5,
@@ -32,7 +32,7 @@ window.HIKAYE = {
     },
     S23: { tur: 'klip', baslik: 'Yüksek basınç — yanlış hamle', video: 'videolar/yasam-yuksek-basinc.mp4', sure: 10, sonraki: 'S24' },
     S24: { tur: 'klip', baslik: 'Rick and Morty', video: 'videolar/rick_morty.mp4', sure: 10, sonraki: 'SON_RICK' },
-    SON_RICK: { tur: 'son', sonNo: 5, baslik: 'Rick and Morty', metin: 'Basınç kontrolsüz büyüdü ve kabin bir portala dönüştü. Rick ile Morty gemiye düştü: "Bizi takip etme!" — ve KIZAK-1 boyutlar arasında kayboldu. Noel bu kez başka bir evrende kutuluyor.' },
+    SON_RICK: { tur: 'son', sonNo: 5, baslik: 'Rick and Morty', metin: 'Basınç kontrolsüz büyüdü ve kabin bir portala dönüştü. Rick ile Morty gemiye düştü: "Bizi takip etme!" — ve MEOW-26 boyutlar arasında kayboldu. Noel bu kez başka bir evrende kutuluyor.' },
     S22: { tur: 'klip', baslik: 'Yedek filtre takıldı', video: 'videolar/yedek-filtre.mp4', sure: 10, sonraki: 'S41' },
     S41: { tur: 'klip', baslik: 'Yönelim: sorun', video: 'videolar/yonelim-sorunu.mp4', sure: 10, sonraki: 'SON_YAKINDA' },
     SON_YAKINDA: { tur: 'son', baslik: 'Devam ediyor…', metin: 'Yönelim sahnesinin son videoları yapılıyor — kara delik/Noel Baba ve dünya dönüşü burada eklenecek.' },

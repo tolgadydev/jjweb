@@ -1,4 +1,4 @@
-# Oyun Tasarımı: "KIZAK-1: Noel'e Dönüş" (v5)
+# Oyun Tasarımı: "MEOW-26: Noel'e Dönüş" (v5)
 
 Web tabanlı, video ara sahneli, seçimli hikâye oyunu. Bu sürümde hackathon senaryosu işlendi;
 Veo promptları ayrı hatta üretilir (`docs/video-pipeline.md` — eski adları içerir, çelişkide
@@ -16,7 +16,7 @@ gemi kedisi Kozmo, Noel'i aileleriyle geçirmek için Dünya'ya dönmeye hazırl
 sistemde arıza oluşur: **⚡ güç dağıtım**, **🫁 yaşam destek**, **🛰 yönelim**. Üstelik istasyon
 bir kara deliğin çekim alanına sürüklenmektedir. Noel sabahına kalan süre: **6 saat**.
 
-Ekibin dönüş aracı istasyonun kurtarma kızakları: **KIZAK-1**. Oyuncu, sınırlı kaynakları
+Ekibin dönüş aracı istasyonun kurtarma kızakları: **MEOW-26**. Oyuncu, sınırlı kaynakları
 yöneterek sistemleri onarır ve ekibi eve götürür — ya da götüremez.
 
 ## Kaynaklar (oyun içi durum)
@@ -49,7 +49,7 @@ gösterilmez; `kosul`u karşılanmayan şık, gerekçesiyle kilitli görünür.
    (Double buffer; tıklama ile geçiş arasına bekleme eklenmez.)
 6. Seçilen dalın videosu oynar; döngü sürer. `tur: 'son'` düğümüne varınca son ekranı açılır:
    başlık, metin ve «Ulaşılan sonlar: x / toplam» sayacı (`localStorage`,
-   `kizak1-sonlar`).
+   `meow26-sonlar`).
 
 Video dosyası yoksa ya da 20 sn içinde yüklenmezse oynatıcı `sure` kadar yer tutucu kart çizer;
 graf videolarsız oynatılabilir (`?debug` ile "Videoyu atla" ve yol görünür).
@@ -73,7 +73,7 @@ kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_MAVI`, 
 5. **Rick and Marty** — taslak başarısızlık sonu (ekip netleştirir).
 
 **Gizli sahne:** son ekranında "KOZMO" yazılırsa oynar; son ekranındaki sayaç 0/1–1/1
-(`localStorage kizak1-gizli`). Videosu: `videolar/gizli-sahne.mp4` (yapılıyor).
+(`localStorage meow26-gizli`). Videosu: `videolar/gizli-sahne.mp4` (yapılıyor).
 
 ## Graf şeması
 
@@ -82,7 +82,7 @@ buradan okur. Düğümler `window.HIKAYE.dugumler` **altına** yazılır.
 
 ```js
 window.HIKAYE = {
-  baslik: "KIZAK-1: Noel'e Dönüş",
+  baslik: "MEOW-26: Noel'e Dönüş",
   tanim: 'Başlangıç ekranındaki kısa açıklama.',
   baslangic: 'S10',
   durum: { enerji: 60, oksijen: 100, zaman: 360, parca: 3 },
@@ -128,7 +128,7 @@ flowchart TD
   4 stil karşılaştırıldı, bu seçildi). Klavye: 1–6 şık seçimi.
 - Müzik yalnız açılış ekranında çalar: opsiyonel `oyun/muzik.mp3` (varsa altta düğme çıkar);
   videolar müziksiz üretilir (`NO MUSIC`), efekt ve replikleri kalır.
-- Ulaşılan sonlar `localStorage`'da tutulur (`kizak1-sonlar`); depolama kapalıysa yalnız
+- Ulaşılan sonlar `localStorage`'da tutulur (`meow26-sonlar`); depolama kapalıysa yalnız
   oturum içinde sayılır.
 - MP4 (H.264), sahne başına tek 10 sn video, 1280×720 (yalnız `acilis.mp4` 1920×1080). Yarışma kontrol listesi:
   `docs/yarisma.md` (en az 3 son, 3 seçim noktası — şu an 2 seçim + 2 son; kalanı yeni dallarla gelecek, üst sınır 5).

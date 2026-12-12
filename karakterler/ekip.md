@@ -1,4 +1,4 @@
-# Karakter Kartları: KIZAK-1 mürettebatı (v4)
+# Karakter Kartları: MEOW-26 mürettebatı (v4)
 
 > **Tek doğru kaynak budur.** Promptlar karakter, gemi ve uzay tanımını bu dosyadaki **DNA
 > bloklarından kelimesi kelimesine** alır (`{{AD}}` yer tutucusu + `node araclar/prompt-kur.js`).
