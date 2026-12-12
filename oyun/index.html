@@ -26,6 +26,11 @@ h1{font:800 clamp(24px,3.6vw,38px)/1.1 Orbitron,system-ui;margin:0 0 12px;letter
 #yukleniyor{position:absolute;top:12px;right:12px;margin:0;padding:6px 12px;background:var(--cam);
   border:1px solid var(--cam-cizgi);-webkit-backdrop-filter:var(--bulanik);backdrop-filter:var(--bulanik);
   border-radius:6px;z-index:3}
+/* Altyazı (İngilizce): videoların replikleri; C ile aç/kapat */
+#altyazi{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);max-width:78%;
+  z-index:2;background:rgba(0,0,0,.62);border-radius:8px;padding:5px 14px;text-align:center;
+  font:500 16px/1.4 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+#altyazi[hidden]{display:none}
 
 /* Seçim şeridi v2-noel (Alt Şerit): alttan yükselen koyu bant, "NOEL KARARI" rozeti,
    şeffaf altın çerçeveli şık kartları, kar yağışı ve sıralı giriş animasyonu. */
@@ -120,6 +125,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <canvas id="yer" width="1280" height="720" class="gizli"></canvas>
   <p id="yukleniyor" role="status" hidden>Yükleniyor…</p>
   <div class="kar" id="karAlani"></div>
+  <div id="altyazi" hidden></div>
   <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
   <div id="kaplamaBasla" class="kaplama acik">
     <div id="baslaUst">
@@ -167,6 +173,30 @@ function etkiUygula(e){if(!e)return;
     durum[k]=Math.max(0,durum[k]+v);}}
 function kosulOk(kosul){return Object.entries(kosul).every(([k,v])=>(durum[k]||0)>=v);}
 function kosulYaz(kosul){return 'Gerekli: '+Object.entries(kosul).map(([k,v])=>`${v} ${KAYNAK_AD[k]}`).join(' + ');}
+
+// --- Altyazı (İngilizce): klip oynarken replikler videonun altında gösterilir (C: aç/kapat) ---
+const ALTYAZI=H.altyazilar||{};
+let altyaziAcik=true,altyaziDinleyici=null,altyaziEl=null;
+function altyaziDurdur(){
+  const k=$('altyazi');
+  k.textContent='';k.hidden=true;
+  if(altyaziDinleyici&&altyaziEl)altyaziEl.removeEventListener('timeupdate',altyaziDinleyici);
+  altyaziDinleyici=null;altyaziEl=null;
+}
+function altyaziBaslat(src,el){
+  altyaziDurdur();
+  const segs=ALTYAZI[src];
+  if(!segs||!segs.length)return;
+  const k=$('altyazi');k.hidden=false;
+  altyaziEl=el;
+  altyaziDinleyici=()=>{
+    const t=el.currentTime;
+    const seg=segs.find(s=>t>=s.t&&t<s.t+s.d);
+    k.textContent=seg?seg.s:'';
+  };
+  el.addEventListener('timeupdate',altyaziDinleyici);
+  altyaziDinleyici();
+}
 
 // Hazır video havuzu: olası her sonraki video kendi gizli <video> öğesinde oynatılmaya hazır bekler.
 // Seçimde yeniden yükleme yapılmaz, hazır öğe başlatılıp görünür yapılır.
@@ -255,14 +285,18 @@ function yerTutucu(d,k){
   g.fillStyle='#2c3266';g.fillRect(120,410,1040,16);g.fillStyle='#7dff5a';g.fillRect(120,410,1040*k,16);}
 
 async function klip(d){
+  altyaziDurdur();
   tut([d.video]);const {el}=havuz.get(d.video);
   el.volume=d.videoSesi??1;
   if(await hazirMi(d.video)&&await goster(el,false)){
+    altyaziBaslat(d.video,el);
     tut(sonrakiler(d));
     muzikDegis(d.muzik);const birak=efektTakip(d,()=>el.currentTime);
     await new Promise(res=>{el.onended=el.onerror=atla=res;});
-    birak();el.onended=el.onerror=null;el.pause();
+    birak();altyaziDurdur();
+    el.onended=el.onerror=null;el.pause();
   }else{
+    altyaziDurdur();
     tut(sonrakiler(d));
     let bitti=false;atla=()=>bitti=true;yer.classList.remove('gizli');
     const t0=performance.now(),sure=d.sure*1000;
@@ -420,6 +454,9 @@ function muzigiBitir(){
 muzikCal();
 window.addEventListener('keydown',e=>{   // M: müziği aç/kapat (yalnız açılış ekranında müzik var)
   if(e.key.toLowerCase()==='m'&&muzik.src&&!$('muzik').hidden)muzik.paused?muzikCal():muzik.pause();
+});
+window.addEventListener('keydown',e=>{   // C: altyazı aç/kapat
+  if(e.key.toLowerCase()==='c')$('altyazi').style.display=altyaziAcik?'none':'';
 });
 
 // --- Açılış ekranı videosu (opsiyonel oyun/videolar/acilis.mp4): BAŞLA arkasında döner ---
