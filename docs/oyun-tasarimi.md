@@ -72,6 +72,9 @@ kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_MAVI`, 
 4. **Kara delik — Noel Baba kurtarır** — yönelim başarısızsa; yalnız son adımda (video yapılıyor).
 5. **Rick and Marty** — taslak başarısızlık sonu (ekip netleştirir).
 
+**Gizli sahne:** son ekranında "KOZMO" yazılırsa oynar; son ekranındaki sayaç 0/1–1/1
+(`localStorage kizak1-gizli`). Videosu: `videolar/gizli-sahne.mp4` (yapılıyor).
+
 ## Graf şeması
 
 `oyun/hikaye.js` tek veri kaynağıdır; oynatıcı (`oyun/index.html`) ve `araclar/zincir-kontrol.js`
