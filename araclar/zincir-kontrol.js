@@ -15,7 +15,7 @@ const H = window.HIKAYE, d = H.dugumler;
 let hata = 0, uyari = 0;
 const HATA = m => { console.log(`HATA  ${m}`); hata++; };
 const UYARI = m => { console.log(`uyarı ${m}`); uyari++; };
-const hedefler = n => n.tur === 'klip' ? [n.sonraki] : n.tur === 'secim' ? (n.secenekler || []).map(s => s.hedef) : [];
+const hedefler = n => n.tur === 'klip' ? [n.sonraki] : n.tur === 'secim' ? (n.secenekler || []).filter(s => !s.kilit).map(s => s.hedef) : [];
 const KAYNAK = ['enerji', 'oksijen', 'zaman', 'parca'];
 const MAX_SECENEK = 6;                  // şıklar genelde 3; en fazla 6
 const SON_SINIRI = H.sonSayisi || 5;    // sonların üst sınırı
@@ -31,9 +31,11 @@ for (const [id, n] of Object.entries(d)) {
   if (n.tur === 'klip' && !n.video) HATA(`${id}: video yolu yok`);
   if (n.tur === 'secim') {
     if (n.secenekler?.[n.varsayilan] === undefined) HATA(`${id}: varsayilan geçerli bir seçenek değil`);
+    if (n.secenekler?.[n.varsayilan]?.kilit) HATA(`${id}: varsayilan şık kilitli`);
     if ((n.secenekler || []).length > MAX_SECENEK) HATA(`${id}: ${(n.secenekler || []).length} şık var — en fazla ${MAX_SECENEK} olabilir`);
     (n.secenekler || []).forEach((s, i) => {
       if (!s.metin) HATA(`${id} şık ${i + 1}: metin yok`);
+      if (s.kilit) UYARI(`${id} şık ${i + 1} (${s.metin}): kilitli, "${s.kilit}"`);
       for (const [k, v] of Object.entries(s.etki || {})) {
         if (!KAYNAK.includes(k)) HATA(`${id} şık ${i + 1}: etki.${k} bilinmeyen kaynak`);
         else if (typeof v !== 'number') HATA(`${id} şık ${i + 1}: etki.${k} sayı olmalı`);

@@ -68,13 +68,15 @@ Derleme, paket yöneticisi, linter ve test paketi yok; saf HTML/CSS/JS. Tek otom
 | `tur` | Alanlar |
 |---|---|
 | `klip` | `video`, `sure` (sn), `sonraki`, isteğe bağlı `baslik` |
-| `secim` | `soru`, `secenekler: [{metin, hedef, etki?, kosul?}]`, `sure` (sn), `varsayilan` (seçenek indeksi), isteğe bağlı `bekleme` (döngü videosu) |
+| `secim` | `soru`, `secenekler: [{metin, hedef, etki?, kosul?, kilit?}]`, `sure` (sn), `varsayilan` (seçenek indeksi), isteğe bağlı `bekleme` (döngü videosu) |
 | `son` | `baslik`, `metin`, isteğe bağlı `sonNo` (video oynatmaz; son sahnesi için önüne `klip` koy) |
 
 `etki` kaynakları değiştirir (`{enerji, oksijen, zaman, parca}`), `kosul` karşılanmayan şıkkı
-kilitli gösterir. Şık sayısı genelde 3, en fazla 6 (denetleyici 6'dan fazlasını hata sayar).
+kilitli gösterir. `kilit: 'Yakında'` videosu gelmemiş şık içindir: hedef yazılmaz, video gelince `kilit` silinip
+`hedef` eklenir. Şık sayısı genelde 3, en fazla 6 (denetleyici 6'dan fazlasını hata sayar).
 
-Video yolları `oyun/` klasörüne görelidir (`videolar/S10.mp4`).
+Video yolları `oyun/` klasörüne görelidir. Dosyalar ekibin verdiği adla durur (`videolar/motor_ariza.mp4`);
+düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
 
 ### Oynatıcı
 

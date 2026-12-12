@@ -58,17 +58,17 @@ graf videolarsız oynatılabilir (`?debug` ile "Videoyu atla" ve yol görünür)
 
 | Yöntem | Ne demek | Video maliyeti |
 |---|---|---|
-| **Dallan, birleş** | Seçim farklı video oynatır, dallar aynı sonraki soruya bağlanır (demo: `C3` → `S20`) | Dal başına 1 video |
-| **Farklı son** | Seçim farklı sona götürür (demo: `C2`) | Son başına 1 video |
+| **Dallan, birleş** | Seçim farklı video oynatır, dallar aynı sonraki soruya bağlanır  | Dal başına 1 video |
+| **Farklı son** | Seçim farklı sona götürür (`C2`) | Son başına 1 video |
 | **Durum (etki/kosul)** | Seçim kaynakları değiştirir; kilitli şık, son özeti ve son seçimi etkiler | Video yok |
 
 ## Sonlar (üst sınır 5)
 
 `sonSayisi` sonların **üst sınırıdır (5)**; hepsi yazılmamış olabilir (boş kalabilir). Yarışma
-kontrol listesi en az **3** son ister — şu an 3 tanesi yazılı: `SA`, `SB`, `SC`. Plan:
+kontrol listesi en az **3** son ister — şu an 2 tanesi yazılı: `SON_MAVI`, `SON_KEDI`. Plan:
 
-4. **Kara deliğe doğru…** — kaynaklar tükendi.
-5. **(twist son)** — içerik ekibi karar verir; örn. Kozmo'nun turbo modu tam zamanında.
+3. **Kara deliğe doğru…** — kaynaklar tükendi.
+4. Yaşam ünitesi ve yönelim dallarının sonları (videoları bekleniyor).
 
 ## Graf şeması
 
@@ -97,15 +97,12 @@ window.HIKAYE = {
 
 ```mermaid
 flowchart TD
-  S10[S10 Açılış: kara delik, motorlar bozuk] --> C1{C1: Motor öldü. Ne yapalım?}
-  C1 -->|Kozmo'yu kullan| S20[S20 Turbo Kedi: tost, gökkuşağı, Dünya]
-  C1 -->|Ece tamir etsin| S21[S21 Tamir: motor patlar]
-  S20 --> C2{C2: Dünya'ya nasıl ineriz?}
-  S21 --> C3{C3: Motor patladı! Şimdi ne yapalım?}
-  C3 -->|Kozmo'yu çağır| S20
-  C3 -->|Kaçış kapsülüne bin| S22[S22 Kaçış kapsülü] --> SC((SON C: Kapsülde Noel))
-  C2 -->|Kozmo yönetsin| S30[S30 Bacadan iniş] --> SA((SON A: Kozmo'nun Noeli))
-  C2 -->|Bora yönetsin| S31[S31 Kuzey Kutbu'na çakılma] --> SB((SON B: Kutupta Noel))
+  S10[S10 Başlangıç] --> S20[S20 İlk arıza] --> C1{C1: Önce hangi arızaya bakalım?}
+  C1 -->|Motor Arızası| S30[S30 Motor arızası] --> C2{C2: Hangi kabloyu keselim?}
+  C1 -.->|Yaşam Ünitesi Arızası| Y1[kilitli: video bekleniyor]
+  C1 -.->|Yönelim Arızası| Y2[kilitli: video bekleniyor]
+  C2 -->|Mavi| S31[S31 Mavi kablo] --> SM((SON_MAVI: Alarm susmadı))
+  C2 -->|Kırmızı| S32[S32 Kırmızı kablo] --> S33[S33 Turbo Kedi] --> SK((SON_KEDI: Kozmo'nun Noeli))
 ```
 
 ## Sahne / soru ekleme
@@ -128,4 +125,4 @@ flowchart TD
 - Ulaşılan sonlar `localStorage`'da tutulur (`kizak1-sonlar`); depolama kapalıysa yalnız
   oturum içinde sayılır.
 - MP4 (H.264), sahne başına tek 10 sn video, 1280×720 (yalnız `acilis.mp4` 1920×1080). Yarışma kontrol listesi:
-  `docs/yarisma.md` (en az 3 son, 3 seçim noktası — biz 3 seçim + 3 son yazılı, üst sınır 5).
+  `docs/yarisma.md` (en az 3 son, 3 seçim noktası — şu an 2 seçim + 2 son; kalanı yeni dallarla gelecek, üst sınır 5).

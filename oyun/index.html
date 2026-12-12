@@ -176,7 +176,7 @@ function tut(srcler){
 
 // Bu düğümden sonra oynayabilecek videolar (arada seçim varsa tüm seçenekleri).
 function sonrakiler(d){
-  const idler=d.tur==='klip'?[d.sonraki]:d.secenekler.map(s=>s.hedef);
+  const idler=d.tur==='klip'?[d.sonraki]:d.secenekler.filter(s=>!s.kilit).map(s=>s.hedef);
   return idler.flatMap(id=>{const n=H.dugumler[id];
     return n.tur==='secim'?[n.bekleme,...sonrakiler(n)]:[n.video];}).filter(Boolean);}
 
@@ -230,9 +230,9 @@ async function secim(d){
     const no=document.createElement('span');no.className='no';no.textContent=i+1;
     const mtn=document.createElement('span');mtn.textContent=s.metin;
     b.append(no,mtn);
-    if(s.kosul&&!kosulOk(s.kosul)){
+    if(s.kilit||(s.kosul&&!kosulOk(s.kosul))){
       b.disabled=true;
-      const u=document.createElement('span');u.className='uyari';u.textContent=kosulYaz(s.kosul);
+      const u=document.createElement('span');u.className='uyari';u.textContent=s.kilit||kosulYaz(s.kosul);
       b.append(u);
     }
     $('secenekler').append(b);return b;
