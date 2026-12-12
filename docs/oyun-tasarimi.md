@@ -2,7 +2,7 @@
 
 Web tabanlı, video ara sahneli, seçimli hikâye oyunu.
 
-> **Durum:** Aşağıdaki akış yalnız fikir taslağı; henüz hiçbir sahne yazılmadı (`oyun/hikaye.js` boş).
+> **Durum:** Aşağıdaki akış taslaktır ve `oyun/hikaye.js` içinde yer tutucularla oynanır; sahne dosyaları henüz yazılmadı.
 > Geçişler artık birebir kare zinciriyle değil, son kare referansıyla yapılıyor (`docs/sahne-gecisleri.md`).
 
 ## Hikâye özeti
@@ -29,7 +29,9 @@ flowchart TD
   C1 -->|Kozmo'yu kullan| S20[S20 Turbo Kedi: tost, gökkuşağı, Dünya]
   C1 -->|Ece tamir etsin| S21[S21 Tamir: motor patlar]
   S20 --> C2{C2: Dünya'ya nasıl ineriz?}
-  S21 --> SX((SON: Kara deliğe doğru...))
+  S21 --> C3{C3: Motor patladı! Şimdi ne yapalım?}
+  C3 -->|Kozmo'yu çağır| S20
+  C3 -->|Kaçış kapsülüne bin| S22[S22 Kaçış kapsülü] --> SC((SON C: Kapsülde Noel))
   C2 -->|Kozmo yönetsin| S30[S30 Bacadan iniş] --> SA((SON A: Kozmo'nun Noeli))
   C2 -->|Deniz yönetsin| S31[S31 Kuzey Kutbu'na çakılma] --> SB((SON B: Kutupta Noel))
 ```

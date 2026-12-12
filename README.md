@@ -2,7 +2,7 @@
 
 **Jingle Web Jam 2026** (GDG on Campus TED Üniversitesi, 12 Aralık 2026) için seçimli,
 video ara sahneli web oyunu. Dört astronot ve gemi kedisi Kozmo, Noel sabahından önce
-Dünya'ya dönmeye çalışıyor. Oyuncunun kararları 4 farklı sona götürüyor.
+Dünya'ya dönmeye çalışıyor. Oyuncunun kararları 3 farklı sona götürüyor.
 
 ## Hemen dene
 
@@ -10,7 +10,7 @@ Dünya'ya dönmeye çalışıyor. Oyuncunun kararları 4 farklı sona götürüy
 |---|---|
 | **Oyun iskeleti** (seçimler + yer tutucu klipler) | `oyun/index.html` dosyasını tarayıcıda aç |
 | Veo promptlarını kur | `node araclar/prompt-kur.js sahneler/Sxx-….md` |
-| Kare zincirini denetle | `node araclar/zincir-kontrol.js` |
+| Hikâye grafını ve eksik videoları denetle | `node araclar/zincir-kontrol.js` |
 
 ## Nasıl çalışıyoruz
 

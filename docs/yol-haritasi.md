@@ -1,0 +1,28 @@
+# Web Uygulaması Yol Haritası
+
+Statik site: sunucu, veritabanı ve derleme adımı yok. Web işi videoları beklemez; gelmeyen
+videonun yerinde oynatıcı yer tutucu kart gösterir.
+
+## Adımlar
+
+- [x] **1. Oynanabilir iskelet:** taslak akış `oyun/hikaye.js`'te, seçimde son kare bekler, sıradaki videolar önden yüklenir.
+- [x] **2. Üçüncü seçim:** S21'den sonra C3 eklendi; akışta 3 seçim ve 3 son var.
+- [ ] **3. Yayın:** GitHub Pages ya da Netlify. Erken yayınla, gerçek adreste dene.
+- [ ] **4. Videoları bağla:** gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
+- [ ] **5. Arayüz:** başlangıç ve son ekranı, mobil görünüm, bulunan sonların sayacı.
+- [ ] **6. Müzik:** özgün ya da lisanslı tek parça, ses aç/kapat düğmesi.
+- [ ] **7. Son test:** tüm sonlar, telefon, yarışma salonunun ağı; jüri için 60 sn ekran kaydı.
+
+Süre daralırsa 5 ve 6 küçültülür; 2, 3, 4 ve 7 atlanmaz.
+
+## Video ekibinden beklenen
+
+| Konu | Kural |
+|---|---|
+| Yer ve ad | `oyun/videolar/S10.mp4` (büyük S, küçük `.mp4`; yayında harf farkı dosyayı bulunamaz yapar) |
+| Biçim | MP4, H.264, 1280×720, 10 sn |
+| Ses | Efekt ve replik var, **müzik yok** |
+| Son an | Duruş anı; seçim sırasında bu kare ekranda kalır |
+
+Taslak akışın videoları: `S10`, `S20`, `S21`, `S22`, `S30`, `S31`. Önce **S10, S20, S30**: bu üçü baştan
+sona tam bir yol oluşturur. `S20` iki yerden gelir (S10 ve S21), bir kez üretilir. Güncel eksik listesi: `node araclar/zincir-kontrol.js`.

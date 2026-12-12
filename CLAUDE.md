@@ -1,4 +1,8 @@
-# CLAUDE.md: jjweb (Jingle Web Jam 2026)
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Proje: jjweb (Jingle Web Jam 2026)
 
 Seçimli, video ara sahneli web oyunu: **"KIZAK-1: Noel'e Dönüş"**. Yarışma: 12 Aralık 2026,
 TED Üniversitesi (`docs/yarisma.md`). Videoları Gemini (Veo) üretir. Claude'un işi
@@ -10,10 +14,11 @@ TED Üniversitesi (`docs/yarisma.md`). Videoları Gemini (Veo) üretir. Claude'u
 |---|---|
 | `karakterler/ekip.md` | **Tek doğru kaynak.** Karakter, araç ve mekân DNA blokları; ekran düzeni |
 | `docs/sahne-gecisleri.md` | Kare zinciri, hub karesi, birleşme, ses ve QC kuralları |
+| `docs/yol-haritasi.md` | Web işinin sırası ve video ekibine teslim kuralları |
 | `docs/oyun-tasarimi.md` | Hikâye grafiği, sonlar, seçim tasarımı |
 | `docs/video-pipeline.md` | Claude + Veo üretim hattı, prompt şablonu |
 | `sahneler/*.md` | Sahne vuruşları, klipler, Veo promptları |
-| `oyun/hikaye.js` | Oynatıcının okuduğu graf (kare kimlikleri dahil) |
+| `oyun/hikaye.js` | Oynatıcının okuduğu graf |
 
 ## Altın kurallar
 
@@ -32,7 +37,53 @@ TED Üniversitesi (`docs/yarisma.md`). Videoları Gemini (Veo) üretir. Claude'u
 8. Dil: dokümanlar ve replikler Türkçe; Veo promptlarının gövdesi İngilizce (replikler Türkçe kalır).
 9. Commit ve push yalnız kullanıcı açıkça isterse.
 
-## Komutlar
+## Geliştirme komutları
+
+Derleme, paket yöneticisi, linter ve test paketi yok; saf HTML/CSS/JS. Tek otomatik denetim zincir kontrolüdür.
+
+| İş | Komut |
+|---|---|
+| Oyunu çalıştır | `oyun/index.html` dosyasını tarayıcıda aç (sunucu gerekmez); `?debug` eklenirse yol ve "Videoyu atla" düğmesi görünür |
+| Grafı denetle | `node araclar/zincir-kontrol.js` (hata varsa çıkış kodu 1) |
+| Tek sahnenin promptunu kur | `node araclar/prompt-kur.js sahneler/Sxx-ad.md` (bilinmeyen `{{AD}}` varsa çıkış kodu 2) |
+| Son kareyi al (ffmpeg gerekir) | `.\araclar\son-kare.ps1 oyun\videolar\Sxx.mp4 kareler\Sxx-son.png` |
+
+`araclar/veo_uret.py` denenmemiş taslaktır ve yalnız 4/6/8 sn üretir; 10 sn kuralına uymaz.
+
+## Mimari
+
+İki ayrı hat var, `Sxx` sahne kimliğiyle birleşirler:
+
+- **Üretim:** `karakterler/ekip.md` + `sahneler/Sxx-*.md` → `prompt-kur.js` → `prompts/Sxx.txt` →
+  Veo → `oyun/videolar/Sxx.mp4` → `son-kare.ps1` → `kareler/Sxx-son.png` (sonraki sahnenin ref 2'si).
+- **Oyun:** `oyun/hikaye.js` (`window.HIKAYE`: `baslangic` + `dugumler`) → `oyun/index.html`.
+  Aynı dosyayı `zincir-kontrol.js` de Node'da okur; bu yüzden tarayıcı API'si kullanmamalı.
+
+`prompt-kur.js`, `ekip.md`'deki dil etiketi olmayan kod bloklarını ilk büyük harfli kelimesiyle
+(`STYLE:`, `DENIZ:`) adlandırır. Blok biçimini bozma; ad yalnız A-Z olabilir.
+
+### Düğüm türleri (`hikaye.js`)
+
+| `tur` | Alanlar |
+|---|---|
+| `klip` | `video`, `sure` (sn), `sonraki`, isteğe bağlı `baslik` |
+| `secim` | `soru`, `secenekler: [{metin, hedef}]`, `sure` (sn), `varsayilan` (seçenek indeksi), isteğe bağlı `bekleme` (döngü videosu) |
+| `son` | `baslik`, `metin` (video oynatmaz; son sahnesi için önüne `klip` koy) |
+
+Video yolları `oyun/` klasörüne görelidir (`videolar/S10.mp4`).
+
+### Oynatıcı
+
+- İki `<video>` dönüşümlü çalışır: sonraki klip gizli olanda yüklenir, hazır olunca yer değiştirirler.
+- Video yoksa ya da 20 sn içinde yüklenmezse `sure` kadar yer tutucu çizilir; graf videosuz denenebilir.
+- Seçimde önceki videonun son karesi ekranda kalır (`bekleme` varsa o döner); sıradaki videolar önden yüklenir.
+
+### Eski doküman
+
+- `docs/video-pipeline.md` eski `Kxx`/`Fxx` adlarını, kare zincirini ve `{{SHIP}}` gibi artık
+  olmayan blokları içerir. Çelişkide `docs/sahne-gecisleri.md` ve `ekip.md` geçerlidir.
+
+## Sohbet komutları
 
 - **«[Sxx] promptunu üret»**: sahne dosyasındaki ```` ```veo Sxx```` bloğunu yaz ya da güncelle
   (yalnız yer tutucularla), sonra `node araclar/prompt-kur.js` çalıştır ve `prompts/Sxx.txt` yolunu ver.
@@ -49,7 +100,7 @@ karakterler/   ekip.md, ekip-referans.png (ekip görseli)
 sahneler/      _sablon.md, Sxx-*.md
 prompts/       prompt-kur.js çıktısı (Sxx.txt). Elle düzenleme yok
 kareler/       Sxx-son.png sahne son kareleri (sonraki sahneye referans)
-oyun/          index.html (oynatıcı), hikaye.js (graf), videolar/Kxx.mp4
+oyun/          index.html (oynatıcı), hikaye.js (graf), videolar/Sxx.mp4
 araclar/       prompt-kur.js, zincir-kontrol.js, son-kare.ps1, veo_uret.py
 docs/          yarışma, tasarım, geçişler, video hattı
 referans/      yalnız ilham (telifli olabilir, yayınlanmaz)
