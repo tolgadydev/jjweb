@@ -14,6 +14,63 @@ window.HIKAYE = {
   baslangic: 'S10',
   durum: { enerji: 60, oksijen: 100, zaman: 360, parca: 3 },
   sonSayisi: 5,
+  // Altyazılar (İngilizce) — videolardaki replikler. t: başlangıç (sn), d: süre (sn).
+  // Video yolları anahtar; aynı videoyu paylaşan ikiz düğümler (S30/S30B vb.) otomatik alır.
+  altyazilar: {
+    'videolar/baslangic.mp4': [
+      { t: 0, d: 3, s: "We'll be home in the morning." },
+      { t: 3, d: 3.5, s: "Just in time for Christmas." },
+    ],
+    'videolar/ilk_ariza.mp4': [
+      { t: 0, d: 3.3, s: "The systems have locked up. I can't see the fault." },
+      { t: 3.4, d: 3.5, s: "Three possibilities: power, life support, or navigation." },
+      { t: 7, d: 1.4, s: "Which one do we go to?" },
+    ],
+    'videolar/motor_ariza.mp4': [
+      { t: 0, d: 4.5, s: "The cables have short-circuited." },
+      { t: 4.7, d: 2, s: "We have to cut one of them." },
+      { t: 6.7, d: 1.4, s: "Which one?" },
+      { t: 8.1, d: 1.5, s: "Red, or blue?" },
+    ],
+    'videolar/mavi_kesme.mp4': [
+      { t: 0, d: 2, s: "Woohoo! The engine is fixed!" },
+      { t: 2, d: 2, s: "An alarm — again?!" },
+      { t: 4, d: 3.5, s: "Oxygen is dropping. The life support unit has failed." },
+    ],
+    'videolar/kirmizi-kesme.mp4': [
+      { t: 0, d: 2.5, s: "We cut the wrong cable! What do we do now?" },
+    ],
+    'videolar/nyan-cat.mp4': [
+      { t: 0, d: 1.8, s: "I've got an idea." },
+      { t: 1.8, d: 2, s: "We're using Kozmo." },
+    ],
+    'videolar/yasam_ariza.mp4': [
+      { t: 0, d: 4, s: "[shouting] THE PUMP'S OVERHEATING — THE FILTER'S CLOGGED!" },
+      { t: 4, d: 2, s: "We could run the pump at full power and flush the filters," },
+      { t: 6, d: 2, s: "or switch to the spare filter and hold out for a while." },
+      { t: 8, d: 1.4, s: "What do we do?" },
+    ],
+    'videolar/yedek-filtre.mp4': [
+      { t: 0, d: 2, s: "Air's back to normal. That'll hold for now." },
+      { t: 2, d: 1.2, s: "Woohoo!" },
+      { t: 5, d: 2, s: "An alarm AGAIN?! Enough already!" },
+    ],
+    'videolar/yasam-yuksek-basinc.mp4': [
+      { t: 0, d: 4, s: "The oxygen level is dropping." },
+      { t: 6, d: 3, s: "What do we do now?" },
+    ],
+    'videolar/rick_morty.mp4': [
+      { t: 0, d: 4.5, s: "I know this portal!" },
+      { t: 5, d: 1.5, s: "Are you sure?" },
+    ],
+    'videolar/yonelim-sorunu.mp4': [
+      { t: 0, d: 1.6, s: "The main gyroscope is broken." },
+      { t: 1.6, d: 1.8, s: "We could fall into the black hole." },
+      { t: 3.4, d: 2.5, s: "We could fire the thrusters full-power in reverse," },
+      { t: 5.9, d: 2.6, s: "or switch off the autopilot and calculate by hand." },
+      { t: 8.6, d: 1.4, s: "What do we do?" },
+    ],
+  },
   dugumler: {
     S10: { tur: 'klip', baslik: 'Başlangıç', video: 'videolar/baslangic.mp4', sure: 10, sonraki: 'S20' },
     S20: { tur: 'klip', baslik: 'İlk arıza', video: 'videolar/ilk_ariza.mp4', sure: 10, sonraki: 'C1' },
