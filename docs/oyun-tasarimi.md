@@ -11,7 +11,7 @@ Veo promptları ayrı hatta üretilir (`docs/video-pipeline.md` — eski adları
 
 ## Senaryo (hackathon duyurusu işlenmiş)
 
-24 Aralık 2026 gecesi, **Aurora-26** uzay istasyonu. Dört astronot (Deniz, Ece, Bora, Mert) ve
+24 Aralık 2026 gecesi, **Aurora-26** uzay istasyonu. Dört astronot (Bora, Ece, Deniz, Mert) ve
 gemi kedisi Kozmo, Noel'i aileleriyle geçirmek için Dünya'ya dönmeye hazırlanırken üç kritik
 sistemde arıza oluşur: **⚡ güç dağıtım**, **🫁 yaşam destek**, **🛰 yönelim**. Üstelik istasyon
 bir kara deliğin çekim alanına sürüklenmektedir. Noel sabahına kalan süre: **6 saat**.
@@ -105,7 +105,7 @@ flowchart TD
   C3 -->|Kozmo'yu çağır| S20
   C3 -->|Kaçış kapsülüne bin| S22[S22 Kaçış kapsülü] --> SC((SON C: Kapsülde Noel))
   C2 -->|Kozmo yönetsin| S30[S30 Bacadan iniş] --> SA((SON A: Kozmo'nun Noeli))
-  C2 -->|Deniz yönetsin| S31[S31 Kuzey Kutbu'na çakılma] --> SB((SON B: Kutupta Noel))
+  C2 -->|Bora yönetsin| S31[S31 Kuzey Kutbu'na çakılma] --> SB((SON B: Kutupta Noel))
 ```
 
 ## Sahne / soru ekleme

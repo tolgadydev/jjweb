@@ -31,7 +31,7 @@ TED Üniversitesi (`docs/yarisma.md`). Videoları Gemini (Veo) üretir. Claude'u
 3. **Bir sahne = bir olay = tek 10 sn video.** Parçaya bölünmez. Son an bir duruş anı; son karesi
    `kareler/Sxx-son.png` olarak alınır ve sonraki sahneye ref 2 olur.
 4. **Videoda müzik yok** (`NO MUSIC`). Müzik oyunda tek katman olarak çalar.
-5. **Ekran yönü:** ön çekimde soldan sağa Mert (arka), Deniz, Ece, Bora; Kozmo sağ alt.
+5. **Ekran yönü:** ön çekimde soldan sağa Mert (arka), Bora, Ece, Deniz; Kozmo sağ alt.
 6. **Telifli varlık yok.** `referans/` içindeki ilham görselleri üretime girmez (`docs/yarisma.md`).
 7. Her graf değişikliğinden sonra `node araclar/zincir-kontrol.js` çalıştır, hata 0 olmalı.
 8. Dil: dokümanlar ve replikler Türkçe; Veo promptlarının gövdesi İngilizce (replikler Türkçe kalır).

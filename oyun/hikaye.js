@@ -34,7 +34,7 @@ window.HIKAYE = {
       tur: 'secim', soru: "Dünya'ya nasıl ineriz?", sure: 10, varsayilan: 0,
       secenekler: [
         { metin: 'Kozmo yönetsin', hedef: 'S30', etki: { zaman: -10 } },
-        { metin: 'Deniz yönetsin', hedef: 'S31', etki: { zaman: -15, oksijen: -10 } },
+        { metin: 'Bora yönetsin', hedef: 'S31', etki: { zaman: -15, oksijen: -10 } },
       ],
     },
     S30: { tur: 'klip', baslik: 'Bacadan iniş', video: 'videolar/S30.mp4', sure: 10, sonraki: 'SA' },

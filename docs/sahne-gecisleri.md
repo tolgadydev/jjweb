@@ -36,7 +36,7 @@ Son kare alma: `araclar/son-kare.ps1 oyun/videolar/Sxx.mp4 kareler/Sxx-son.png`.
 | Konu | Kural |
 |---|---|
 | Karakterler | Ekip görseliyle aynı yüz ve saç. Herkes aynı beyaz-gri uzay giysisi, cam fanus kask. |
-| Ekran yönü | Ön çekimde soldan sağa Mert (arka), Deniz, Ece, Bora; Kozmo sağ alt. |
+| Ekran yönü | Ön çekimde soldan sağa Mert (arka), Bora, Ece, Deniz; Kozmo sağ alt. |
 | Ölçek | Karakterler büyük (belden yukarı ya da omuz üstü). |
 | Süre | Her video **10 sn**, tek parça. Son an bir duruş anı olsun (sonraki sahneye referans olacak). |
 

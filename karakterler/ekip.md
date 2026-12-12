@@ -22,9 +22,9 @@ NO MUSIC in the audio: only sound effects and short Turkish dialogue.
 
 | Kod | Ad | Rol | Görünüş | Görseldeki yeri |
 |---|---|---|---|---|
-| DNZ | Deniz | Pilot, kaptan | Açık ten, kısa dağınık kahverengi saç, sakalsız, köşeli çene | Ön sol |
+| BRA | Bora | Pilot, kaptan | Açık ten, kısa dağınık kahverengi saç, sakalsız, köşeli çene | Ön sol |
 | ECE | Ece | İletişim / mühendis | Açık ten, kâküllü kısa siyah küt saç, mikrofonlu gri kulaklık | Orta |
-| BRA | Bora | Bilim insanı | Esmer ten, koyu kahve saç tek uzun örgü, ciddi bakış | Sağ |
+| DNZ | Deniz | Bilim insanı | Esmer ten, koyu kahve saç tek uzun örgü, ciddi bakış | Sağ |
 | MRT | Mert | Teknisyen | Açık ten, kısa düzgün sarı saç, mavi göz | Arka sol |
 | KZM | Kozmo | Gemi kedisi | Turuncu tekir, yeşil göz, beyaz ağız ve göğüs | Sağ alt köşe |
 
@@ -39,13 +39,13 @@ in reference image 1. Never add or remove anyone. All four wear the same puffy w
 spacesuit and a clear round glass bubble helmet; faces clearly visible. Characters are large in frame.
 ```
 ```
-DENIZ: young man, light skin, short messy brown hair, clean-shaven, strong jaw.
+BORA: young man, light skin, short messy brown hair, clean-shaven, strong jaw.
 ```
 ```
 ECE: young woman, light skin, short black bob haircut with bangs, grey headset with a small microphone.
 ```
 ```
-BORA: young woman, brown skin, dark brown hair in one long braid over the shoulder, serious look.
+DENIZ: young woman, brown skin, dark brown hair in one long braid over the shoulder, serious look.
 ```
 ```
 MERT: young man, light skin, short neat blond hair, blue eyes.
@@ -56,13 +56,13 @@ KOZMO: orange tabby cat, green eyes, white muzzle and chest. Never speaks.
 
 ## Ekran düzeni (referans görselden)
 
-- **Ön çekim:** soldan sağa **Mert (arka), Deniz (ön), Ece (orta), Bora**, Kozmo sağ alt köşede.
-- **Arka çekim:** ayna sırası: **Bora, Ece, Deniz, Mert**.
+- **Ön çekim:** soldan sağa **Mert (arka), Bora (ön), Ece (orta), Deniz**, Kozmo sağ alt köşede.
+- **Arka çekim:** ayna sırası: **Deniz, Ece, Bora, Mert**.
 
 ## Kişilik ve replik tonu
 
-- **Deniz:** kısa, emin cümleler. "Tutunun!" / "Söylemiştim!"
+- **Bora:** kısa, emin cümleler. "Tutunun!" / "Söylemiştim!"
 - **Ece:** soru soran, gerçekçi. "Emin misin?!"
-- **Bora:** sayılarla konuşur. "Motor sıfır. Yakıt sıfır."
+- **Deniz:** sayılarla konuşur. "Motor sıfır. Yakıt sıfır."
 - **Mert:** çılgın fikirlerin adamı. "Yuhuuu!"
 - **Kozmo:** konuşmaz; esner, kuyruk sallar, kritik anda kahraman olur.
