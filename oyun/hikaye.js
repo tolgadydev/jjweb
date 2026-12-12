@@ -23,11 +23,10 @@ window.HIKAYE = {
     },
     S21: { tur: 'klip', baslik: 'Yaşam ünitesi: arıza', video: 'videolar/yasam_ariza.mp4', sure: 10, sonraki: 'C4' },
     C4: {
-      tur: 'secim', soru: 'Yaşam ünitesinde basınç yükseliyor. Ne yapalım?', sure: 10, varsayilan: 1,
+      tur: 'secim', soru: 'Yaşam ünitesinde basınç yükseliyor. Ne yapalım?', sure: 10, varsayilan: 0,
       secenekler: [
-        { metin: '⏳ Basıncın kendi kendine düşmesini bekle', hedef: 'S23', etki: { zaman: -15 } },
-        { metin: '🔧 Yedek filtreyi tak', hedef: 'S22', etki: { zaman: -20 } },
-        { metin: '🌫️ Kirli filtreyi temizleyip yeniden dene', hedef: 'S23', etki: { zaman: -15 } },
+        { metin: '🔧 Ana vanayı kapat, yedek filtreye geçiş yap', hedef: 'S22', etki: { zaman: -20 } },
+        { metin: '⚙️ Yedek pompayı tam güçte çalıştır, sistemi zorla', hedef: 'S23', etki: { zaman: -15 } },
       ],
     },
     S23: { tur: 'klip', baslik: 'Yüksek basınç — yanlış hamle', video: 'videolar/yasam-yuksek-basinc.mp4', sure: 10, sonraki: 'S24' },
