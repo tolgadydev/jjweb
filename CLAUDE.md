@@ -89,7 +89,7 @@ düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
 - Kaynaklar ekranda gösterilmez; `etki` dahili durumu değiştirir, `kosul` kilitleri şık üstünde gerekçeyle görünür.
 - "Baştan oyna" kaynakları başa alır.
 - Klavyeyle tam kullanım (fare gerekmez): başlangıçta Enter/1 = BAŞLA, şıklar 1–6, son ekranında
-  1/Enter = baştan oyna, M = müziği aç/kapat. Gizli sahne: son ekranında "KOZMO" yazılır
+  1/Enter = baştan oyna, M = müziği aç/kapat, C = altyazı aç/kapat. Gizli sahne: son ekranında "KOZMO" yazılır
   (bulunduğu `localStorage meow26-gizli`'de; sayaç son ekranında 0/1–1/1).
 - Müzik (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
   `acilis.mp4` sessiz oynar. Sahnelerde yalnız videonun kendi sesi duyulur.
