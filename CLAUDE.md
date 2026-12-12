@@ -78,6 +78,7 @@ Video yolları `oyun/` klasörüne görelidir (`videolar/S10.mp4`).
   yeniden yüklenmeden başlatılıp görünür yapılır. `tut()` gereksizleri bırakır. Tıklama ile geçiş arasına bekleme ekleme.
 - Video yoksa ya da 20 sn içinde yüklenmezse `sure` kadar yer tutucu çizilir; graf videosuz denenebilir.
 - Seçimde önceki videonun son karesi ekranda kalır (`bekleme` varsa o döner).
+- Son ekranındaki «Ulaşılan sonlar: x / toplam» `localStorage`'da (`kizak1-sonlar`) tutulur; toplam `hikaye.js`'teki `son` düğümlerinden sayılır.
 
 ### Eski doküman
 

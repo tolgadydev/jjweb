@@ -23,6 +23,7 @@ h1{font:700 clamp(26px,4vw,40px)/1.05 "Pixelify Sans",monospace;margin:0 0 12px}
 #son{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px;background:#000d}
 #son.acik{display:grid}
 #son h2{font:700 clamp(28px,5vw,48px) "Pixelify Sans",monospace;margin:0 0 8px;color:var(--acc)}
+#sonSayac{font:700 clamp(18px,2.6vw,26px) "Pixelify Sans",monospace;margin:0 0 16px}
 #basla{position:absolute;inset:0;margin:auto;width:180px;height:64px;font:700 22px "Pixelify Sans",monospace;background:var(--acc);color:#06210a;border:0;border-radius:6px;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .alt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
@@ -39,7 +40,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <canvas id="yer" width="1280" height="720" class="gizli"></canvas>
   <p id="yukleniyor" role="status" hidden>Yükleniyor…</p>
   <div id="secim"><p id="soru"></p><div id="secenekler"></div><div id="sayac"></div></div>
-  <div id="son"><div><h2 id="sonBaslik"></h2><p id="sonMetin"></p><button id="tekrar" class="alt">Baştan oyna</button></div></div>
+  <div id="son"><div><h2 id="sonBaslik"></h2><p id="sonMetin"></p><p id="sonSayac"></p><button id="tekrar" class="alt">Baştan oyna</button></div></div>
   <button id="basla">BAŞLA</button>
 </div>
 <div class="alt" id="debug" hidden>
@@ -133,10 +134,19 @@ async function secim(d){
 const ilkVideolar=[H.dugumler[H.baslangic].video].filter(Boolean);
 tut(ilkVideolar);
 
+// Ulaşılan sonlar tarayıcıda saklanır; aynı son bir kez sayılır. Toplam, graftaki son sayısıdır.
+const sonlar=Object.keys(H.dugumler).filter(id=>H.dugumler[id].tur==='son'),ANAHTAR='kizak1-sonlar';
+let ulasilan=new Set();
+try{ulasilan=new Set(JSON.parse(localStorage.getItem(ANAHTAR))||[]);}catch{}   // depolama kapalıysa yalnız bu oturumda sayar
+function sonuKaydet(id){
+  ulasilan.add(id);
+  try{localStorage.setItem(ANAHTAR,JSON.stringify([...ulasilan]));}catch{}
+  return sonlar.filter(x=>ulasilan.has(x)).length;}
+
 async function oynat(id){
   while(true){
     const d={id,...H.dugumler[id]};yol.push(id);$('yol').textContent=yol.join(' → ');
-    if(d.tur==='son'){tut(ilkVideolar);$('sonBaslik').textContent='SON: '+d.baslik;$('sonMetin').textContent=d.metin;$('son').classList.add('acik');$('tekrar').focus();return;}
+    if(d.tur==='son'){tut(ilkVideolar);$('sonBaslik').textContent='SON: '+d.baslik;$('sonMetin').textContent=d.metin;$('sonSayac').textContent=`Ulaşılan sonlar: ${sonuKaydet(id)} / ${sonlar.length}`;$('son').classList.add('acik');$('tekrar').focus();return;}
     if(d.tur==='klip'){await klip(d);id=d.sonraki;}
     else id=await secim(d);
   }}

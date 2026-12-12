@@ -9,7 +9,7 @@ videonun yerinde oynatıcı yer tutucu kart gösterir.
 - [x] **2. Üçüncü seçim:** S21'den sonra C3 eklendi; akışta 3 seçim ve 3 son var.
 - [ ] **3. Yayın:** GitHub Pages ya da Netlify. Erken yayınla, gerçek adreste dene.
 - [ ] **4. Videoları bağla:** gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
-- [ ] **5. Arayüz:** başlangıç ve son ekranı, mobil görünüm, bulunan sonların sayacı.
+- [ ] **5. Arayüz:** başlangıç ve son ekranı, mobil görünüm. (Ulaşılan sonlar sayacı hazır.)
 - [ ] **6. Müzik:** özgün ya da lisanslı tek parça, ses aç/kapat düğmesi.
 - [ ] **7. Son test:** tüm sonlar, telefon, yarışma salonunun ağı; jüri için 60 sn ekran kaydı.
 
