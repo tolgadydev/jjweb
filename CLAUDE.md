@@ -30,7 +30,8 @@ TED Üniversitesi (`docs/yarisma.md`). Videoları Gemini (Veo) üretir. Claude'u
    değil; sahneler arası hafif kopukluk kabul (`docs/sahne-gecisleri.md`).
 3. **Bir sahne = bir olay = tek 10 sn video.** Parçaya bölünmez. Son an bir duruş anı; son karesi
    `kareler/Sxx-son.png` olarak alınır ve sonraki sahneye ref 2 olur.
-4. **Videoda müzik yok** (`NO MUSIC`). Müzik yalnız açılış ekranında çalar.
+4. **Videoda müzik yok** (`NO MUSIC`). Sahne müziği ve efektler oynatıcıda ayrı
+   katman olarak eklenir (`docs/sesler.md`).
 5. **Ekran yönü:** ön çekimde soldan sağa Mert (arka), Bora, Ece, Deniz; Kozmo sağ alt.
 6. **Telifli varlık yok.** `referans/` içindeki ilham görselleri üretime girmez (`docs/yarisma.md`).
 7. Her graf değişikliğinden sonra `node araclar/zincir-kontrol.js` çalıştır, hata 0 olmalı.
@@ -88,8 +89,10 @@ düğüm kimliğiyle eşleşme yalnız `hikaye.js`'teki `video` alanındadır.
   `docs/secim-ekrani-onizleme.html`); 1–6 tuşları şık seçer.
 - Kaynaklar ekranda gösterilmez; `etki` dahili durumu değiştirir, `kosul` kilitleri şık üstünde gerekçeyle görünür.
 - "Baştan oyna" kaynakları başa alır.
-- Müzik (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
-  `acilis.mp4` sessiz oynar. Sahnelerde yalnız videonun kendi sesi duyulur.
+- Ses katmanları: videonun sesi + sahne müziği (`muzik`) + efektler (`efektler`, videonun `currentTime`'ına bağlı); alanlar ve
+  lisans tablosu `docs/sesler.md`. `<audio>` ile çalar; Web Audio'ya çevirme, `file://` ile açılınca dosyalar okunamaz.
+- Açılış müziği (`oyun/muzik.mp3`) yalnız açılış ekranında çalar, BAŞLA ile biter. Tarayıcı engellerse ilk tıklamada başlar;
+  `acilis.mp4` sessiz oynar.
 - Son ekranındaki «Ulaşılan sonlar: x / toplam» `localStorage`'da (`kizak1-sonlar`) tutulur; toplam `hikaye.js`'teki `son` düğümlerinden sayılır.
 
 ### Eski doküman

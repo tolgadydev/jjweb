@@ -10,7 +10,7 @@ videonun yerinde oynatıcı yer tutucu kart gösterir.
 - [x] **3. Yayın:** Cloudflare Workers — `https://jjweb.emreatlihan.workers.dev` (git push = otomatik deploy; yapılandırma `wrangler.toml`'da).
 - [ ] **4. Videoları bağla:** motor dalının 6 videosu bağlı. Gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
 - [x] **5. Arayüz:** başlangıç/son ekranı, Alt Şerit seçim şeridi, mobil görünüm, ulaşılan sonlar sayacı.
-- [ ] **6. Müzik:** yalnız açılış ekranında çalar (hazır). `oyun/muzik.mp3` lisans kaynağı not edilecek.
+- [ ] **6. Müzik ve efektler:** açılış müziği ve sahne ses katmanları hazır (`docs/sesler.md`); sahne sesleri bekleniyor. `oyun/muzik.mp3` lisans kaynağı not edilecek.
 - [ ] **7. Son test:** tüm sonlar, telefon, yarışma salonunun ağı; jüri için 60 sn ekran kaydı.
 
 Süre daralırsa 5 ve 6 küçültülür; 2, 3, 4 ve 7 atlanmaz.

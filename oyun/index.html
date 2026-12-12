@@ -181,11 +181,54 @@ function tut(srcler){
     havuz.delete(src);el.oncanplay=el.onerror=null;el.removeAttribute('src');el.load();el.remove();}
   srcler.forEach(hazirla);}
 
-// Bu düğümden sonra oynayabilecek videolar (arada seçim varsa tüm seçenekleri).
-function sonrakiler(d){
+// Bu düğümden sonra gelebilecek düğümler (arada seçim varsa tüm seçenekleri) ve videoları.
+function sonrakiDugumler(d){
+  if(d.tur==='son')return [];
   const idler=d.tur==='klip'?[d.sonraki]:d.secenekler.filter(s=>!s.kilit).map(s=>s.hedef);
-  return idler.flatMap(id=>{const n=H.dugumler[id];
-    return n.tur==='secim'?[n.bekleme,...sonrakiler(n)]:[n.video];}).filter(Boolean);}
+  return idler.flatMap(id=>{const n=H.dugumler[id];return n.tur==='secim'?[n,...sonrakiDugumler(n)]:[n];});}
+const sonrakiler=d=>sonrakiDugumler(d).map(n=>n.tur==='secim'?n.bekleme:n.video).filter(Boolean);
+
+// --- Ses katmanları: videonun kendi sesi + sahne müziği + efektler (hikaye.js: muzik, efektler, videoSesi, secimSesi) ---
+// <audio> öğesi kullanılır (Web Audio değil): oyun file:// ile açıldığında da çalışsın. Eksik dosya sessizce atlanır.
+const sesler=new Map();   // src -> <audio>
+function sesOgesi(src){
+  if(!sesler.has(src)){const a=new Audio(src);a.preload='auto';sesler.set(src,a);}
+  return sesler.get(src);}
+const muzikAyari=m=>typeof m==='string'?{ses:m}:m;
+function sesleriHazirla(dugumler){
+  for(const n of dugumler){
+    if(n.muzik)sesOgesi(muzikAyari(n.muzik).ses);
+    (n.efektler||[]).forEach(e=>sesOgesi(e.ses));}}
+function efektCal({ses,seviye=.5}){
+  const a=sesOgesi(ses);a.volume=seviye;a.currentTime=0;a.play().catch(()=>{});}
+
+const gecisler=new Map();   // <audio> -> ses seviyesi geçişinin zamanlayıcısı
+function seviyeyeGetir(a,hedef){   // 1 sn'de yumuşak geçiş; 0'a inen durur
+  clearInterval(gecisler.get(a));
+  const ilk=a.volume,t0=performance.now();
+  gecisler.set(a,setInterval(()=>{
+    const k=Math.min(1,(performance.now()-t0)/1000);
+    a.volume=ilk+(hedef-ilk)*k;
+    if(k===1){clearInterval(gecisler.get(a));if(!hedef)a.pause();}
+  },40));}
+let sahneMuzigi=null;
+// undefined: çalan müzik sürer; null: susar; aynı dosya: kesilmeden sürer, yalnız seviyesi değişir.
+function muzikDegis(m){
+  if(m===undefined)return;
+  const {ses,seviye=.15}=m?muzikAyari(m):{},yeni=m?sesOgesi(ses):null;
+  if(sahneMuzigi&&sahneMuzigi!==yeni)seviyeyeGetir(sahneMuzigi,0);
+  sahneMuzigi=yeni;
+  if(!yeni)return;
+  if(yeni.paused){yeni.loop=true;yeni.volume=0;yeni.currentTime=0;yeni.play().catch(()=>{});}
+  seviyeyeGetir(yeni,seviye);}
+
+// Efektleri saat() (videonun kendi zamanı, sn) ilerledikçe çalar; dönen işlev takibi bitirir.
+function efektTakip(d,saat){
+  const kalan=[...(d.efektler||[])];
+  const z=setInterval(()=>{
+    for(let i=kalan.length;i--;)if(saat()>=kalan[i].an)efektCal(kalan.splice(i,1)[0]);
+  },30);
+  return ()=>clearInterval(z);}
 
 // true: oynatılabilir. Dosya yoksa hemen, ağ 20 sn yanıt vermezse o zaman false.
 async function hazirMi(src){
@@ -211,16 +254,19 @@ function yerTutucu(d,k){
 
 async function klip(d){
   tut([d.video]);const {el}=havuz.get(d.video);
+  el.volume=d.videoSesi??1;
   if(await hazirMi(d.video)&&await goster(el,false)){
     tut(sonrakiler(d));
+    muzikDegis(d.muzik);const birak=efektTakip(d,()=>el.currentTime);
     await new Promise(res=>{el.onended=el.onerror=atla=res;});
-    el.onended=el.onerror=null;el.pause();
+    birak();el.onended=el.onerror=null;el.pause();
   }else{
     tut(sonrakiler(d));
     let bitti=false;atla=()=>bitti=true;yer.classList.remove('gizli');
     const t0=performance.now(),sure=d.sure*1000;
+    muzikDegis(d.muzik);const birak=efektTakip(d,()=>(performance.now()-t0)/1000);
     while(!bitti&&performance.now()-t0<sure){yerTutucu(d,(performance.now()-t0)/sure);await bekle(33);}
-    yerTutucu(d,1);
+    birak();yerTutucu(d,1);
   }
   atla=()=>{};}
 
@@ -228,6 +274,7 @@ async function klip(d){
 // Alt Şerit stili: soru + yatay şık kartları; kosulu karşılanmayan şık kilitli görünür.
 async function secim(d){
   let bitti=false;
+  muzikDegis(d.muzik);
   tut([d.bekleme,...sonrakiler(d)].filter(Boolean));
   if(d.bekleme){const {el,hazir}=havuz.get(d.bekleme);hazir.then(ok=>{if(ok&&!bitti)goster(el,true);});}
   $('soru').textContent=d.soru;$('secenekler').innerHTML='';$('sayac').style.width='100%';
@@ -256,7 +303,7 @@ async function secim(d){
       etkiUygula(d.secenekler[i].etki);
       res(i);
     };
-    dugmeler.forEach((b,i)=>{if(!b.disabled)b.onclick=()=>sec(i);});
+    dugmeler.forEach((b,i)=>{if(!b.disabled)b.onclick=()=>{if(H.secimSesi&&!bitti)efektCal(H.secimSesi);sec(i);};});
     const t0=performance.now();
     const sayac=setInterval(()=>{
       const k=1-(performance.now()-t0)/(d.sure*1000);
@@ -277,6 +324,8 @@ async function secim(d){
 // Baştan oynamada ve sayfa açılışında ilk video da hazır beklesin.
 const ilkVideolar=[H.dugumler[H.baslangic].video].filter(Boolean);
 tut(ilkVideolar);
+sesleriHazirla([H.dugumler[H.baslangic]]);
+if(H.secimSesi)sesOgesi(H.secimSesi.ses);
 
 // Ulaşılan sonlar tarayıcıda saklanır; aynı son bir kez sayılır. Toplam, graftaki son sayısıdır.
 const sonlar=Object.keys(H.dugumler).filter(id=>H.dugumler[id].tur==='son'),ANAHTAR='kizak1-sonlar';
@@ -290,8 +339,9 @@ function sonuKaydet(id){
 async function oynat(id){
   while(true){
     const d={id,...H.dugumler[id]};yol.push(id);$('yol').textContent=yol.join(' → ');
+    sesleriHazirla([d,...sonrakiDugumler(d)]);
     if(d.tur==='son'){
-      tut(ilkVideolar);
+      tut(ilkVideolar);muzikDegis(d.muzik);
       $('sonBaslik').textContent='SON: '+d.baslik;
       $('sonMetin').textContent=d.metin;
       $('sonSayac').textContent=`Ulaşılan sonlar: ${sonuKaydet(id)} / ${sonlar.length}`;
@@ -312,9 +362,10 @@ $('basla').onclick=()=>{
 $('tekrar').onclick=()=>{
   $('son').classList.remove('acik');
   Object.assign(durum,BASLANGIC);   // kaynaklar da başa döner
+  muzikDegis(null);                 // son müziği başa taşınmaz; ilk sahne kendi müziğini başlatır
   yol=[];oynat(H.baslangic);};
 
-// --- Müzik: yalnız açılış ekranında (opsiyonel oyun/muzik.mp3). Sahnelerde videoların kendi sesi duyulur ---
+// --- Açılış müziği: yalnız açılış ekranında (opsiyonel oyun/muzik.mp3). Sahne müziği ayrıdır: muzikDegis ---
 const muzik=new Audio('muzik.mp3');muzik.loop=true;muzik.volume=.35;
 const muzikCal=()=>muzik.play().catch(()=>{});   // dosya yoksa ya da tarayıcı engellerse sessiz devam
 muzik.onplay=()=>$('muzik').textContent='🎵 Müzik: açık';

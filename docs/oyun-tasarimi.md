@@ -123,7 +123,7 @@ flowchart TD
   tarayıcı API'si kullanmamalı.
 - Arayüz dili Türkçe; seçim şeridi Alt Şerit stili (koyu cam; `docs/arayuz-onerileri.html`'de
   4 stil karşılaştırıldı, bu seçildi). Klavye: 1–6 şık seçimi.
-- Müzik yalnız açılış ekranında çalar: opsiyonel `oyun/muzik.mp3` (varsa altta düğme çıkar);
+- Sahne müziği ve efektler ayrı katmandır (`docs/sesler.md`). Açılış müziği yalnız açılışta çalar: opsiyonel `oyun/muzik.mp3` (varsa altta düğme çıkar);
   videolar müziksiz üretilir (`NO MUSIC`), efekt ve replikleri kalır.
 - Ulaşılan sonlar `localStorage`'da tutulur (`kizak1-sonlar`); depolama kapalıysa yalnız
   oturum içinde sayılır.

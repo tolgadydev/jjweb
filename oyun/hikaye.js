@@ -4,6 +4,10 @@
 // sonSayisi: sonların ÜST SINIRI (en fazla 5). Hepsi yazılmamış olabilir (boş kalabilir);
 // oynatıcı ekranda gerçek son sayısını gösterir.
 // kilit: henüz videosu olmayan şık; hedef yazılmaz, oynatıcı gerekçesiyle kilitli gösterir.
+// Ses katmanları (isteğe bağlı, ayrıntı: docs/sesler.md):
+//   muzik: 'sesler/gerilim.mp3' ya da { ses, seviye }; yazılmazsa çalan sürer, null susturur
+//   efektler: [{ ses: 'sesler/kablo-kes.mp3', an: 3.2, seviye: 0.6 }]  (yalnız klip; an = videonun saniyesi)
+//   videoSesi: 0.8 (yalnız klip)   ·   en üstte secimSesi: { ses, seviye } = şıkka tıklama sesi
 window.HIKAYE = {
   baslik: "KIZAK-1: Noel'e Dönüş",
   tanim: "24 Aralık 2026 gece, Aurora-26 istasyonu. Ekibin Noel sabahı Dünya'ya yetişmesi için tek şansı: KIZAK-1. Geri sayım başladı — 6 saat.",

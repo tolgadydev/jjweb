@@ -2,9 +2,9 @@
 // oyun/hikaye.js grafiğini denetler.
 //  HATA : olmayan hedef/başlangıç, bilinmeyen tür, eksik/geçersiz alan, 6'dan çok şık,
 //         bilinmeyen etki/kosul kaynağı, tekrarlanan sonNo, sonSayisi üst sınırının aşılması,
-//         ulaşılamayan son
+//         ulaşılamayan son, geçersiz ses alanı (seviye 0-1, efekt anı sahne süresinin içinde)
 //  uyarı: ulaşılamayan düğüm, yarışma alt sınırı (3 seçim, 3 son)
-//  Ayrıca henüz gelmemiş videoları listeler (hata sayılmaz) ve son doluluk bilgisini verir:
+//  Ayrıca henüz gelmemiş video ve sesleri listeler (hata sayılmaz) ve son doluluk bilgisini verir:
 //  sonSayisi bir ÜST SINIRdir; hepsi yazılmamış olabilir (boş kalabilir).
 // Kullanım: node araclar/zincir-kontrol.js
 const fs = require('fs'), path = require('path');
@@ -25,7 +25,21 @@ for (const [k, v] of Object.entries(H.durum || {})) {
   if (!KAYNAK.includes(k)) HATA(`durum.${k}: bilinmeyen kaynak (geçerli: ${KAYNAK.join(', ')})`);
   else if (typeof v !== 'number') HATA(`durum.${k}: sayı olmalı`);
 }
+const sesler = new Set();
+const sesKontrol = (yer, s) => {
+  const { ses, seviye = 0.5 } = typeof s === 'string' ? { ses: s } : s || {};
+  if (typeof ses !== 'string' || !ses) HATA(`${yer}: ses yolu yok`); else sesler.add(ses);
+  if (!(typeof seviye === 'number' && seviye >= 0 && seviye <= 1)) HATA(`${yer}: seviye 0 ile 1 arasında olmalı`);
+};
+if (H.secimSesi) sesKontrol('secimSesi', H.secimSesi);
 for (const [id, n] of Object.entries(d)) {
+  if (n.muzik) sesKontrol(`${id} muzik`, n.muzik);
+  if (n.efektler && n.tur !== 'klip') HATA(`${id}: efektler yalnız klipte çalışır`);
+  (n.efektler || []).forEach((e, i) => {
+    sesKontrol(`${id} efekt ${i + 1}`, e);
+    if (!(e.an >= 0 && e.an < n.sure)) HATA(`${id} efekt ${i + 1}: an 0 ile ${n.sure} arasında olmalı`);
+  });
+  if (n.videoSesi !== undefined && !(n.videoSesi >= 0 && n.videoSesi <= 1)) HATA(`${id}: videoSesi 0 ile 1 arasında olmalı`);
   if (!['klip', 'secim', 'son'].includes(n.tur)) HATA(`${id}: bilinmeyen tür "${n.tur}"`);
   if (n.tur !== 'son' && !(n.sure > 0)) HATA(`${id}: sure yok`);
   if (n.tur === 'klip' && !n.video) HATA(`${id}: video yolu yok`);
@@ -73,5 +87,7 @@ else console.log(`son: ${sonAdedi} yazılı, üst sınır ${SON_SINIRI} (hepsi y
 const videolar = [...new Set(Object.values(d).flatMap(n => [n.video, n.bekleme]).filter(Boolean))];
 const eksik = videolar.filter(v => !fs.existsSync(path.join(oyun, v)));
 console.log(`video: ${videolar.length - eksik.length}/${videolar.length} hazır${eksik.length ? `, bekleyen: ${eksik.join(', ')}` : ''}`);
+const eksikSes = [...sesler].filter(s => !fs.existsSync(path.join(oyun, s)));
+if (sesler.size) console.log(`ses: ${sesler.size - eksikSes.length}/${sesler.size} hazır${eksikSes.length ? `, bekleyen: ${eksikSes.join(', ')}` : ''}`);
 console.log(`${hata} hata, ${uyari} uyarı`);
 process.exit(hata ? 1 : 0);

@@ -28,8 +28,8 @@ Son kare alma: `araclar/son-kare.ps1 oyun/videolar/Sxx.mp4 kareler/Sxx-son.png`.
 
 ## Ses
 
-- **Videoda müzik yok** (`NO MUSIC`, stil DNA'sında var). Müzik yalnız açılış ekranında çalar;
-  sahnelerde videonun kendi efekt ve replikleri duyulur.
+- **Videoda müzik yok** (`NO MUSIC`, stil DNA'sında var). Videonun kendi efekt ve replikleri kalır;
+  sahne müziği ve ek efektler oyunda ayrı katman olarak çalar (`docs/sesler.md`).
 
 ## Görsel kurallar
 
