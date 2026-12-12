@@ -530,7 +530,7 @@ function toastGoster(m){
   clearTimeout(toastGoster.z);toastGoster.z=setTimeout(()=>t.classList.remove('goster'),2600);
 }
 window.addEventListener('keydown',e=>{
-  if(e.key.toLowerCase()!=='i')return;
+  if(!['i','ı','I','İ'].includes(e.key))return;   // i ve ı (Türkçe klavye) ikisi de sayılır
   iSayisi++;clearTimeout(iZamanlayici);
   iZamanlayici=setTimeout(()=>iSayisi=0,4000);
   if(iSayisi>=5){iSayisi=0;sansGaranti=true;toastGoster('🎬 Gizli son garantili — doğru seçimden sonra imposter');}
