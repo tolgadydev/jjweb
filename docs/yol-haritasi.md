@@ -7,7 +7,7 @@ videonun yerinde oynatıcı yer tutucu kart gösterir.
 
 - [x] **1. Oynanabilir iskelet:** taslak akış `oyun/hikaye.js`'te, seçimde son kare bekler, sıradaki videolar önden yüklenir.
 - [x] **2. Üçüncü seçim:** S21'den sonra C3 eklendi; akışta 3 seçim ve 3 son var.
-- [ ] **3. Yayın:** GitHub Pages ya da Netlify. Erken yayınla, gerçek adreste dene.
+- [x] **3. Yayın:** Cloudflare Workers — `https://jjweb.emreatlihan.workers.dev` (git push = otomatik deploy; yapılandırma `wrangler.toml`'da).
 - [ ] **4. Videoları bağla:** gelen her dosyadan sonra `node araclar/zincir-kontrol.js` ve oyunda izleme.
 - [x] **5. Arayüz:** başlangıç/son ekranı, Alt Şerit seçim şeridi, kaynak HUD'ı, mobil görünüm, ulaşılan sonlar sayacı.
 - [ ] **6. Müzik:** yalnız açılış ekranında çalar (hazır). `oyun/muzik.mp3` lisans kaynağı not edilecek.
